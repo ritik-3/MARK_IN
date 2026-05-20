@@ -32,6 +32,13 @@
 - Retain audit logs for 5 years.
 - Archive or anonymize data for inactive students after retention.
 
+## Data Retention and Deletion Workflow
+1. Identify records past the retention window (attendance and audit logs).
+2. Export required reports for compliance hold (if any).
+3. Archive records to cold storage or anonymize student identifiers.
+4. Delete expired data from primary database.
+5. Log all deletion or anonymization actions in audit logs.
+
 ## Incident Response
 - Define response steps for suspected breaches or anomalies.
 - Monitor for abnormal patterns (duplicate scans, bulk edits).

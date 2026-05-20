@@ -43,3 +43,15 @@ Common codes:
 - 404 not_found
 - 409 duplicate_scan
 - 422 outside_session
+
+## API Error Catalog (Examples)
+- invalid_request
+  - Example: {"code": "invalid_request", "message": "Missing session_id", "details": {"field": "session_id"}}
+- unauthorized
+  - Example: {"code": "unauthorized", "message": "Access token expired", "details": {}}
+- forbidden
+  - Example: {"code": "forbidden", "message": "Trainer not assigned to batch", "details": {"batch_id": ""}}
+- duplicate_scan
+  - Example: {"code": "duplicate_scan", "message": "Attendance already recorded", "details": {"attendance_id": ""}}
+- outside_session
+  - Example: {"code": "outside_session", "message": "No active session", "details": {"session_id": ""}}

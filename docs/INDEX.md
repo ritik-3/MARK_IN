@@ -30,5 +30,6 @@ Use this checklist to track required docs for the QR attendance project. Mark it
 - [ ] docs/analytics-metrics.md — KPIs, dashboards, and reporting definitions.
 - [ ] docs/integration-plan.md — External system integrations and data exchange.
 - [ ] docs/migration-plan.md — Legacy data import and cutover steps.
+- [x] docs/ops-runbook.md — Alerts, restarts, and log locations for operations.
 - [ ] docs/support-playbook.md — Support workflows and escalation paths.
 - [ ] docs/release-notes.md — Versioned changes for stakeholders.
