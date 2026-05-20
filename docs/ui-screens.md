@@ -1,0 +1,21 @@
+# UI Screens
+
+## Trainer App
+- Login: trainer authentication.
+- Session select: list of active or upcoming sessions.
+- Scanner: camera view with scan feedback.
+- Session summary: list of scanned students and counts.
+
+## Admin Portal
+- Login: admin authentication.
+- Dashboard: attendance summary and alerts.
+- Students: list, create, import, and QR generation.
+- Batches: create and assign trainers.
+- Schedules: create session timing rules.
+- Attendance logs: filter, view, edit with audit trail.
+- Reports: export and KPI views.
+
+## Student Portal
+- Login: student authentication.
+- Attendance history: list of sessions and status.
+- Attendance summary: percentage and trends.

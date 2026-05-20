@@ -1,0 +1,36 @@
+# Security and Privacy
+
+## Data Classification
+- Attendance records are personal data (student identity + timestamp).
+- QR payloads must not contain personal data; use opaque tokens.
+
+## Consent and Transparency
+- Obtain consent for attendance tracking during admission.
+- For minors, obtain guardian consent and document data usage.
+
+## Authentication
+- Role-based login for trainers and admins.
+- Strong password policy and short session TTLs.
+- MFA for admin accounts if possible.
+
+## Authorization
+- Trainers can access only their assigned batches and sessions.
+- Admin edits require audit logging and justification.
+
+## Encryption
+- TLS for all network traffic.
+- Encrypt sensitive fields at rest in the database.
+- Encrypt offline cache on trainer devices.
+
+## Logging and Auditing
+- Immutable audit log for scans, edits, and overrides.
+- Track user, device, timestamp, and action.
+- Retain logs for compliance and investigations.
+
+## Data Retention
+- Retain attendance records for the required statutory period.
+- Archive or anonymize data for inactive students.
+
+## Incident Response
+- Define response steps for suspected breaches or anomalies.
+- Monitor for abnormal patterns (duplicate scans, bulk edits).
