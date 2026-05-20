@@ -1,5 +1,12 @@
 # Data Dictionary
 
+## User
+- id: string, primary key.
+- email: string, required, unique.
+- role: string, super_admin|admin|trainer|student.
+- status: string, active|inactive.
+- created_at: datetime.
+
 ## Student
 - id: string, primary key.
 - name: string, required.
@@ -29,6 +36,9 @@
 - status: string, present|late|absent.
 - scanned_at: datetime, required.
 - source: string, online|offline.
+- device_id: string, required.
+- client_scan_id: string, required, unique.
+- server_received_at: datetime.
 
 ## AuditLog
 - id: string, primary key.

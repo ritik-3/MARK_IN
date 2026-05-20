@@ -1,9 +1,15 @@
 # API Contract
 
 ## Auth
-- POST /api/login
+- POST /api/token
   - Request: {"email": "", "password": ""}
-  - Response: {"token": "", "role": ""}
+  - Response: {"access": "", "refresh": "", "role": ""}
+- POST /api/token/refresh
+  - Request: {"refresh": ""}
+  - Response: {"access": ""}
+
+Auth header for protected endpoints:
+- Authorization: Bearer <access>
 
 ## Students
 - GET /api/students?batch_id=
@@ -18,8 +24,8 @@
 
 ## Attendance
 - POST /api/attendance/scan
-  - Request: {"qr_token": "", "session_id": "", "scanned_at": ""}
-  - Response: {"status": "present|late", "student_name": ""}
+  - Request: {"qr_token": "", "session_id": "", "scanned_at": "", "device_id": "", "client_scan_id": ""}
+  - Response: {"status": "present|late", "student_name": "", "attendance_id": "", "server_time": ""}
 - GET /api/attendance?session_id=
 - PUT /api/attendance/{id}
 
@@ -27,6 +33,10 @@
 - GET /api/reports/attendance?batch_id=&from=&to=
 
 ## Errors
+Error format:
+- {"code": "", "message": "", "details": {}}
+
+Common codes:
 - 400 invalid_request
 - 401 unauthorized
 - 403 forbidden

@@ -14,6 +14,8 @@
 - Schedules: create session timing rules.
 - Attendance logs: filter, view, edit with audit trail.
 - Reports: export and KPI views.
+- Audit logs: view edits and overrides.
+- Settings: roles, retention, and system preferences.
 
 ## Student Portal
 - Login: student authentication.

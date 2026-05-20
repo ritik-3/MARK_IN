@@ -28,8 +28,9 @@
 - Retain logs for compliance and investigations.
 
 ## Data Retention
-- Retain attendance records for the required statutory period.
-- Archive or anonymize data for inactive students.
+- Retain attendance records for 5 years.
+- Retain audit logs for 5 years.
+- Archive or anonymize data for inactive students after retention.
 
 ## Incident Response
 - Define response steps for suspected breaches or anomalies.

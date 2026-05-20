@@ -10,6 +10,13 @@
 - Offline queue and sync.
 - Admin edits and audit logs.
 
+## Security Tests
+- Auth required for protected endpoints.
+- Role-based access checks for trainer vs admin.
+- Rate limit on scan endpoint.
+- Replay and duplicate scan rejection.
+- Clock skew handling for offline scans.
+
 ## Device Matrix
 - Android Chrome (trainer).
 - iOS Safari (trainer).

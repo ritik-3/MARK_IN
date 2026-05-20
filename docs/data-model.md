@@ -14,9 +14,11 @@
 - Trainer (User) is assigned to one or more Batches.
 - Student has many Attendance records.
 - Session has many Attendance records.
+- User has many AuditLog entries.
 
 ## Key Constraints
 - Student.qr_token is unique.
 - Attendance is unique on (student_id, session_id).
+- Attendance.client_scan_id is unique.
 - Session times are stored with timezone.
 - AuditLog entries are append-only.

@@ -9,11 +9,13 @@
 6. Admins can edit attendance with audit logging.
 7. Reports are available by student, batch, and date range.
 8. Offline scans are queued and synced when online.
+9. Scan requests include device_id and client_scan_id for idempotency.
 
 ## Functional Acceptance Criteria
 - When a trainer scans a valid student QR during an active session, the system records attendance and returns a success message in <= 2 seconds.
 - When a trainer scans a valid QR outside the session window, the system returns an error and does not record attendance.
 - When the same QR is scanned twice in the same session, the second scan is rejected and logged.
+- When the same client_scan_id is sent twice, the server returns a duplicate response without creating a new record.
 - Admin edits create an audit record with user, time, and reason.
 - Reports export successfully in CSV format.
 
