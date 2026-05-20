@@ -1,21 +1,60 @@
 # Tech Stack
 
 ## Frontend
-- Trainer PWA: React or Vue with QR scanning library (html5-qrcode).
-- Admin portal: React or Vue with responsive UI framework.
+- Trainer PWA: React + Vite, html5-qrcode, and Tailwind CSS.
+- Admin portal: React + Vite with a component library (e.g., Radix UI).
+- State and data: TanStack Query for API caching.
 
 ## Backend
-- API: Node.js with Express or Fastify.
-- Auth: JWT-based sessions.
+- API: Django with Django REST Framework.
+- Auth: JWT access tokens + refresh tokens (SimpleJWT).
+- Validation: DRF serializers.
+- CORS: django-cors-headers.
+- Config: django-environ.
+- Security: django-axes.
+- Audit: django-auditlog.
+- Rate limiting: django-ratelimit.
 
 ## Database
-- PostgreSQL or MySQL for relational integrity.
+- PostgreSQL (primary relational store).
+- Django ORM with migrations.
 
-## Infrastructure
-- Cloud hosting with HTTPS.
-- Object storage for exports.
-- CI/CD for builds and deployment.
+## Storage and Exports
+- Object storage for report exports (S3-compatible).
+- Signed URLs for secure download.
+
+## QR and Media
+- QR scan: html5-qrcode for camera scanning.
+- QR generate: qrcode library for tokens and cards.
+
+## Hosting and Infrastructure
+- Web server: Apache 2.4 with mod_wsgi (daemon mode).
+- App runtime: Django 5.x on Python 3.10 venv.
+- WSGI entrypoint: wsgi.py.
+- Frontend hosting: static hosting + CDN.
+- HTTPS via Let's Encrypt certificates.
+
+## CI/CD
+- GitHub Actions for build, test, deploy.
+- Environment-based deployments (dev, staging, prod).
 
 ## Observability
-- Centralized logging.
-- Error tracking and uptime monitoring.
+- Logs: structured JSON logs to a centralized sink.
+- Errors: Sentry for frontend and backend.
+- Metrics: uptime and response-time monitoring.
+- Metrics export: django-prometheus.
+
+## Background Jobs and Caching
+- Jobs: celery.
+- Scheduler: django-celery-beat.
+- Broker/cache: redis.
+
+## Testing
+- Unit tests: Vitest (frontend) and pytest-django (backend).
+- Test data: factory-boy and faker.
+- Integration tests: Playwright for scanner flows.
+
+## Rationale
+- PWA enables fast rollout without app stores.
+- Django + DRF aligns with team experience and speeds delivery.
+- PostgreSQL + Django ORM provides a stable, well-known backend stack.
