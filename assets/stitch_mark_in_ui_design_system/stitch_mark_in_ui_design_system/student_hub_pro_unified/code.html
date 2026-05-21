@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Attendance Hub - MARK_IN Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "error-container": "#ffdad6",
+                "inverse-surface": "#303034",
+                "surface": "#fbf8fd",
+                "on-primary-fixed": "#00174a",
+                "surface-container": "#efedf2",
+                "outline-variant": "#c5c6d0",
+                "inverse-primary": "#b3c5ff",
+                "tertiary-container": "#181f29",
+                "error": "#ba1a1a",
+                "tertiary-fixed-dim": "#c0c7d4",
+                "on-secondary-fixed": "#00164f",
+                "on-tertiary-container": "#7f8793",
+                "surface-container-highest": "#e3e2e7",
+                "primary": "#00051b",
+                "surface-dim": "#dbd9de",
+                "on-secondary": "#ffffff",
+                "on-error-container": "#93000a",
+                "on-primary-container": "#7385bc",
+                "on-secondary-fixed-variant": "#003baf",
+                "on-primary": "#ffffff",
+                "secondary-fixed-dim": "#b6c4ff",
+                "on-tertiary-fixed-variant": "#404752",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#151c26",
+                "on-surface": "#1b1b1f",
+                "surface-container-low": "#f5f3f8",
+                "on-secondary-container": "#f9f7ff",
+                "surface-variant": "#e3e2e7",
+                "secondary-container": "#2864ff",
+                "primary-fixed": "#dbe1ff",
+                "tertiary-fixed": "#dce3f1",
+                "on-background": "#1b1b1f",
+                "secondary": "#004bda",
+                "surface-tint": "#4b5c91",
+                "outline": "#757680",
+                "on-error": "#ffffff",
+                "on-primary-fixed-variant": "#334577",
+                "secondary-fixed": "#dce1ff",
+                "inverse-on-surface": "#f2f0f5",
+                "surface-bright": "#fbf8fd",
+                "primary-container": "#041b4d",
+                "background": "#fbf8fd",
+                "on-surface-variant": "#45464f",
+                "tertiary": "#01060e",
+                "primary-fixed-dim": "#b3c5ff",
+                "surface-container-high": "#e9e7ec",
+                "on-tertiary": "#ffffff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "unit": "4px",
+                "container-max": "1440px",
+                "margin-desktop": "32px"
+        },
+        "fontFamily": {
+                "body-md": [
+                        "Inter"
+                ],
+                "code-sm": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Inter"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "body-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "code-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-lg": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-md": [
+                        "20px",
+                        {
+                                "lineHeight": "28px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+    body {
+      background-color: #fbf8fd;
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased pb-24">
+<!-- Header -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-margin-mobile h-16 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">waving_hand</span>
+<h1 class="font-headline-md text-headline-md text-on-surface">Hi, Ritik</h1>
+</div>
+<div class="w-10 h-10 rounded-[9999px] overflow-hidden border border-outline-variant shadow-sm">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a young man with a slight smile, wearing a neat button-down shirt. The lighting is soft and flattering, creating a clean, corporate aesthetic suitable for an enterprise software profile avatar. The background is a neutral light gray to maintain focus on the subject." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv0Tv9tS-n_QNj2aIgBdSuSFpi7WvV96PWj3mLvT9_gD2f3IPCTasYQQTp2RuHy9kmb3A5NZSp11tr45A1eWRNWKR5nRw1uMPjnLnH_pqJNN-cMiEv_JuO36j9OjVshaKpiN8V2sgY2LNRm0c88M9nAEa8J27gXDPpJZ7C9YMAEKY-diN2tZVytSqPXH3MCw9Jq_1xHZSnugOG9jSM7YCjC7IANuCZOAb50Ktlv9mjRKsuLhkaJBnsNhUuEwJpzJ7gxfUQXkY8tKA"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-margin-mobile pt-24 space-y-6">
+<!-- Main Card (QR Code) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6 flex flex-col items-center text-center">
+<h2 class="font-headline-md text-headline-md mb-1 text-on-surface">Mark Attendance</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Present this to the trainer's scanner</p>
+<div class="p-4 rounded-lg border border-outline-variant mb-6 shadow-sm bg-surface-container-lowest">
+<img alt="QR Code" class="w-48 h-48" data-alt="A clean, crisp QR code generated in high resolution. The QR code is rendered in solid black against a pure white background, ensuring maximum contrast for easy scanning. The pattern is intricate and precise, typical of standard 2D barcodes used for identity verification." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMcFH3-78xgS3u0VbFAS1TmVUE7mKQ0h4ycS3CovMxmgfxsOc3w8DdjI8MRKsiLRPQGYGlaOsjb8GfZc9A4oL4cJbHyRh9nAacNt9B7GDJ61BGyE14oyUKwQZl9LGjCjf3bwcMrad4gLwqsekv8zVnAF6M6IM2V78oOkeLIWaBMt6mGqIwVKUjjWJXRuJJ0lgTeQMCXi6bZ1PW_to73Uc4sLoF9qXYmVs2OqSfLeP8oVq-LGNerUUgGaYkDBQ01PPmMVnoRY1KqlQ"/>
+</div>
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-secondary bg-surface-container-low px-4 py-2 rounded-full">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+<span>Refreshes in 00:30</span>
+</div>
+</div>
+<!-- Secondary Card ("Today's Classes") -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-5">
+<div class="flex items-center justify-between mb-4 border-b border-outline-variant pb-3">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Today's Classes</h3>
+<div class="flex items-center gap-1.5 bg-green-50 px-2 py-1 rounded-[9999px]">
+<span class="w-2 h-2 rounded-[9999px] bg-green-600"></span>
+<span class="font-label-md text-[11px] text-green-700 font-semibold uppercase tracking-wide">Active</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<h4 class="font-headline-md text-[18px] leading-snug text-on-surface">Python Morning Batch</h4>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>10:00 AM - 12:00 PM</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>Lab 3, North Wing</span>
+</div>
+</div>
+</div>
+<!-- Action Row -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3 px-4 bg-surface-container-lowest border border-outline-variant rounded-xl font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">calendar_add_on</span>
+        Request Leave
+      </button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 bg-surface-container-lowest border border-outline-variant rounded-xl font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">history</span>
+        View History
+      </button>
+</div>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-2 bg-surface-container dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline shadow-lg rounded-t-xl pb-safe md:hidden">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center scale-95 active:scale-90 transition-transform gap-1 w-16" href="#">
+<div class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">home</span>
+</div>
+<span class="font-label-md text-[11px] font-semibold text-secondary dark:text-secondary-fixed-dim">Home</span>
+</a>
+<!-- Scanner -->
+<a class="flex flex-col items-center justify-center scale-95 active:scale-90 transition-transform gap-1 w-16" href="#">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined text-[24px]">qr_code_scanner</span>
+</div>
+<span class="font-label-md text-[11px] text-on-surface-variant">Scanner</span>
+</a>
+<!-- Hub -->
+<a class="flex flex-col items-center justify-center scale-95 active:scale-90 transition-transform gap-1 w-16" href="#">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined text-[24px]">widgets</span>
+</div>
+<span class="font-label-md text-[11px] text-on-surface-variant">Hub</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center scale-95 active:scale-90 transition-transform gap-1 w-16" href="#">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined text-[24px]">account_circle</span>
+</div>
+<span class="font-label-md text-[11px] text-on-surface-variant">Profile</span>
+</a>
+</nav>
+<script>
+    // Simple countdown timer for demonstration
+    let seconds = 14;
+    const timerElement = document.querySelector('.text-secondary span:last-child');
+    
+    setInterval(() => {
+      seconds--;
+      if (seconds < 0) seconds = 30; // Reset for demo
+      if (timerElement) {
+        timerElement.textContent = `Refreshes in 00:${seconds.toString().padStart(2, '0')}`;
+      }
+    }, 1000);
+  </script>
+</body></html>

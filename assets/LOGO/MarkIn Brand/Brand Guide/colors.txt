@@ -1,0 +1,5 @@
+MarkIn Brand Colors:
+
+Primary Dark Blue: #000F29 (0, 15, 41)
+Primary Vibrant Blue: #035BFD (3, 91, 253)
+Background White: #FFFFFF (255, 255, 255)

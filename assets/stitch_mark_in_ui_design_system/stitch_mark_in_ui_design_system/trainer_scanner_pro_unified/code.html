@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MARK_IN - Trainer Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "error-container": "#ffdad6",
+                "inverse-surface": "#303034",
+                "surface": "#fbf8fd",
+                "on-primary-fixed": "#00174a",
+                "surface-container": "#efedf2",
+                "outline-variant": "#c5c6d0",
+                "inverse-primary": "#b3c5ff",
+                "tertiary-container": "#181f29",
+                "error": "#ba1a1a",
+                "tertiary-fixed-dim": "#c0c7d4",
+                "on-secondary-fixed": "#00164f",
+                "on-tertiary-container": "#7f8793",
+                "surface-container-highest": "#e3e2e7",
+                "primary": "#00051b",
+                "surface-dim": "#dbd9de",
+                "on-secondary": "#ffffff",
+                "on-error-container": "#93000a",
+                "on-primary-container": "#7385bc",
+                "on-secondary-fixed-variant": "#003baf",
+                "on-primary": "#ffffff",
+                "secondary-fixed-dim": "#b6c4ff",
+                "on-tertiary-fixed-variant": "#404752",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#151c26",
+                "on-surface": "#1b1b1f",
+                "surface-container-low": "#f5f3f8",
+                "on-secondary-container": "#f9f7ff",
+                "surface-variant": "#e3e2e7",
+                "secondary-container": "#2864ff",
+                "primary-fixed": "#dbe1ff",
+                "tertiary-fixed": "#dce3f1",
+                "on-background": "#1b1b1f",
+                "secondary": "#004bda",
+                "surface-tint": "#4b5c91",
+                "outline": "#757680",
+                "on-error": "#ffffff",
+                "on-primary-fixed-variant": "#334577",
+                "secondary-fixed": "#dce1ff",
+                "inverse-on-surface": "#f2f0f5",
+                "surface-bright": "#fbf8fd",
+                "primary-container": "#041b4d",
+                "background": "#fbf8fd",
+                "on-surface-variant": "#45464f",
+                "tertiary": "#01060e",
+                "primary-fixed-dim": "#b3c5ff",
+                "surface-container-high": "#e9e7ec",
+                "on-tertiary": "#ffffff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "unit": "4px",
+                "container-max": "1440px",
+                "margin-desktop": "32px",
+                "xs": "4px",
+                "sm": "8px",
+                "md": "16px",
+                "lg": "24px",
+                "xl": "32px"
+        },
+        "fontFamily": {
+                "body-md": [
+                        "Inter"
+                ],
+                "code-sm": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Inter"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ],
+                "body-sm": ["Inter"],
+                "label-sm": ["Inter"]
+        },
+        "fontSize": {
+                "body-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                "code-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-lg": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-md": [
+                        "20px",
+                        {
+                                "lineHeight": "28px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .scanner-line {
+            animation: scan 2s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-primary text-on-primary font-body-md min-h-screen flex flex-col m-0 p-0 overflow-hidden select-none">
+<!-- Top Bar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-margin-mobile py-sm bg-primary/80 backdrop-blur-md">
+<button class="w-10 h-10 flex items-center justify-center text-on-primary rounded-[0.75rem] hover:bg-surface-container-highest/20 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="font-headline-md text-headline-md text-on-primary">Python Batch A - Live</h1>
+<span class="font-label-md text-label-md text-error">14:20 remaining</span>
+</div>
+<div class="w-10 h-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Camera Viewfinder -->
+<main class="relative flex-grow flex flex-col items-center justify-center h-[442px] mt-16 bg-tertiary">
+<!-- Mock Camera Background -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 blur-sm" data-alt="A slightly blurred view of a modern classroom with rows of desks and a whiteboard in the background, simulating a camera viewfinder. The lighting is bright and evenly distributed, with a focus on creating a realistic, slightly out-of-focus background for a tactical scanning interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBydVBSPfwFkC_GrJmHMCVRrnjxmcHwvGZ2avy4fvefWNZXEFwZckRIjkynZj05cg98a-mMhob1zsUqGN92kWG0r2lot4PLesqxy94AZKd1R6-tp7t1_jv9icRzoa47hrwnegnPKEtnq4YUzJfOafSusdo68kyX_ThY74yGM0AMxJNB1jcnwTQ714MB1QkVmc23_kXJGSX-ZazXYLWUqmCSmeDvqJkgocecJCNPDTiZzZZsK4BKNxO3qcrpzmcl-JpEoAvVPxZV-Jk"/>
+</div>
+<!-- Dark Overlay with Cutout -->
+<div class="absolute inset-0 z-10 bg-primary/70 pointer-events-none" style="clip-path: polygon(0% 0%, 0% 100%, 15% 100%, 15% 25%, 85% 25%, 85% 75%, 15% 75%, 15% 100%, 100% 100%, 100% 0%);"></div>
+<!-- Scanner Brackets & Box -->
+<div class="relative z-20 w-[70vw] aspect-square max-w-[300px]">
+<!-- Top Left -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t-[3px] border-l-[3px] border-secondary shadow-[0_0_10px_rgba(40,100,255,0.3)] rounded-tl-[0.75rem]"></div>
+<!-- Top Right -->
+<div class="absolute top-0 right-0 w-8 h-8 border-t-[3px] border-r-[3px] border-secondary shadow-[0_0_10px_rgba(40,100,255,0.3)] rounded-tr-[0.75rem]"></div>
+<!-- Bottom Left -->
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b-[3px] border-l-[3px] border-secondary shadow-[0_0_10px_rgba(40,100,255,0.3)] rounded-bl-[0.75rem]"></div>
+<!-- Bottom Right -->
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-[3px] border-r-[3px] border-secondary shadow-[0_0_10px_rgba(40,100,255,0.3)] rounded-br-[0.75rem]"></div>
+<!-- Scanning Line -->
+<div class="absolute w-full h-[2px] bg-gradient-to-r from-transparent via-secondary to-transparent shadow-[0_0_12px_rgba(40,100,255,0.8)] scanner-line"></div>
+</div>
+<!-- Status Indicator -->
+<div class="absolute bottom-lg z-30 flex items-center justify-center bg-surface-container-lowest/15 backdrop-blur-md px-md py-sm rounded-full border border-surface-container-highest/20 shadow-lg animate-pulse">
+<span class="material-symbols-outlined text-[#10B981] mr-sm text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md text-on-primary">Ritik Sharma - Present</span>
+</div>
+</main>
+<!-- Bottom Sheet -->
+<section class="fixed bottom-0 w-full z-40 bg-surface-container-lowest rounded-t-[24px] shadow-[0_-8px_24px_rgba(0,0,0,0.2)] flex flex-col">
+<!-- Handle -->
+<div class="w-full flex justify-center py-sm">
+<div class="w-12 h-1 bg-outline-variant rounded-full"></div>
+</div>
+<div class="px-margin-mobile pb-[96px] pt-sm flex-grow overflow-y-auto">
+<!-- Progress Section -->
+<div class="mb-lg">
+<div class="flex justify-between items-end mb-sm">
+<h2 class="font-label-md text-label-md text-on-surface-variant">Session Progress</h2>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">42/50 Scanned</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 84%;"></div>
+</div>
+</div>
+<!-- Recent Scans List -->
+<h3 class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-wider mb-md">Recent Scans</h3>
+<ul class="flex flex-col gap-0 mb-xl">
+<li class="flex items-center justify-between py-md border-b border-surface-variant last:border-0">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-label-md text-label-md">RS</div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Ritik Sharma</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">10:04 AM</span>
+</li>
+<li class="flex items-center justify-between py-md border-b border-surface-variant last:border-0">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-label-md text-label-md">AK</div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Amit Kumar</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">10:02 AM</span>
+</li>
+<li class="flex items-center justify-between py-md border-b border-surface-variant last:border-0">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-label-md text-label-md">SJ</div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Sneha Joshi</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">09:58 AM</span>
+</li>
+</ul>
+<!-- Action Button -->
+<button class="w-full py-md rounded-full bg-error/10 border border-error/20 text-error font-label-md text-label-md hover:bg-error/20 transition-colors mt-auto font-semibold">
+                Close Session
+            </button>
+</div>
+</section>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-margin-mobile py-2 z-50 bg-surface-container dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline shadow-lg rounded-t-xl">
+<!-- Home -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant active:bg-surface-variant scale-95 active:scale-90 transition-transform font-label-md text-label-md gap-1 py-1 px-4 rounded-full">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span>Home</span>
+</button>
+<!-- Scanner (Active) -->
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 scale-95 active:scale-90 transition-transform font-label-md text-label-md gap-1">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+<span>Scanner</span>
+</button>
+<!-- Hub -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant active:bg-surface-variant scale-95 active:scale-90 transition-transform font-label-md text-label-md gap-1 py-1 px-4 rounded-full">
+<span class="material-symbols-outlined text-[24px]">widgets</span>
+<span>Hub</span>
+</button>
+<!-- Profile -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant active:bg-surface-variant scale-95 active:scale-90 transition-transform font-label-md text-label-md gap-1 py-1 px-4 rounded-full">
+<span class="material-symbols-outlined text-[24px]">account_circle</span>
+<span>Profile</span>
+</button>
+</nav>
+</body></html>

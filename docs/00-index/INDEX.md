@@ -13,6 +13,7 @@ Use this checklist to track required docs for the QR attendance project. Mark it
 - [x] [user-flows.md](../03-flows/user-flows.md) - End-to-end flows for scan, exceptions, and corrections.
 - [x] [attendance-flow-iot.md](../03-flows/attendance-flow-iot.md) - Phased flow (Phase 1 scanner, Phase 2 door IoT, Phase 3 face scan).
 - [x] [ui-screens.md](../10-ui/ui-screens.md) - Screen list or wireframe references with intent.
+- [x] [design-system.md](../10-ui/design-system.md) - Complete UI/UX design rules, colors, fonts, and styling direction.
 - [x] [data-model.md](../05-data/data-model.md) - Entities, relationships, and key constraints.
 - [x] [data-dictionary.md](../05-data/data-dictionary.md) - Field definitions, formats, and validation rules.
 - [x] [api-contract.md](../06-api/api-contract.md) - Endpoints, request/response schemas, and error codes.

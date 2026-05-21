@@ -1,0 +1,3 @@
+MarkIn Typography:
+
+Primary Font: Geometric Sans-Serif (e.g. Montserrat, Poppins, or custom)

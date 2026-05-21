@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MarkIn - Batch Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-surface-variant": "#45464f",
+                "error": "#ba1a1a",
+                "surface-container-low": "#f5f3f8",
+                "tertiary": "#01060e",
+                "outline-variant": "#c5c6d0",
+                "on-surface": "#1b1b1f",
+                "surface-container-high": "#e9e7ec",
+                "on-tertiary": "#ffffff",
+                "inverse-surface": "#303034",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed": "#00164f",
+                "inverse-primary": "#b3c5ff",
+                "surface-bright": "#fbf8fd",
+                "on-primary": "#ffffff",
+                "surface-tint": "#4b5c91",
+                "on-secondary-container": "#f9f7ff",
+                "surface": "#fbf8fd",
+                "secondary-container": "#2864ff",
+                "on-secondary": "#ffffff",
+                "on-background": "#1b1b1f",
+                "tertiary-fixed": "#dce3f1",
+                "on-tertiary-fixed-variant": "#404752",
+                "secondary-fixed": "#dce1ff",
+                "tertiary-fixed-dim": "#c0c7d4",
+                "primary": "#00051b",
+                "on-tertiary-container": "#7f8793",
+                "background": "#fbf8fd",
+                "secondary": "#004bda",
+                "primary-container": "#041b4d",
+                "outline": "#757680",
+                "on-error": "#ffffff",
+                "inverse-on-surface": "#f2f0f5",
+                "secondary-fixed-dim": "#b6c4ff",
+                "primary-fixed": "#dbe1ff",
+                "on-primary-fixed": "#00174a",
+                "surface-variant": "#e3e2e7",
+                "on-secondary-fixed-variant": "#003baf",
+                "on-primary-container": "#7385bc",
+                "surface-dim": "#dbd9de",
+                "primary-fixed-dim": "#b3c5ff",
+                "on-primary-fixed-variant": "#334577",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#151c26",
+                "tertiary-container": "#181f29",
+                "surface-container": "#efedf2",
+                "on-error-container": "#93000a",
+                "surface-container-highest": "#e3e2e7"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem",
+                "card": "1rem"
+        },
+        "spacing": {
+                "container-max": "1440px",
+                "gutter": "24px",
+                "unit": "4px",
+                "margin-desktop": "32px",
+                "margin-mobile": "16px"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "code-sm": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-md": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "code-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-md": [
+                        "20px",
+                        {
+                                "lineHeight": "28px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ]
+        },
+        boxShadow: {
+            'micro': '0px 1px 3px rgba(0, 0, 0, 0.05), 0px 10px 15px -3px rgba(0, 0, 0, 0.03)'
+        }
+},
+    },
+  }
+</script>
+<style>
+        body {
+            background-color: #F8FAFC;
+        }
+    </style>
+</head>
+<body class="h-full flex overflow-hidden font-body-md text-on-surface">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto border-r border-outline-variant dark:border-outline bg-surface-container dark:bg-surface-container-low shadow-sm flex flex-col py-margin-desktop hidden md:flex flex-shrink-0 z-50">
+<div class="flex items-center gap-3 mb-10 px-6">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined font-bold text-lg">fact_check</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">MarkIn Enterprise</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-75">Admin Console</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto px-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-body-md text-body-md transition-all duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-body-md text-body-md transition-all duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Sessions
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-container-high dark:bg-surface-container-highest text-secondary dark:text-secondary-fixed-dim font-bold border-r-4 border-secondary transition-colors font-body-md text-body-md transition-all duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">groups</span>
+                Batches
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-body-md text-body-md transition-all duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">person</span>
+                Students
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-body-md text-body-md transition-all duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                Attendance
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-body-md text-body-md transition-all duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-body-md text-body-md transition-all duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">devices</span>
+                Devices
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-body-md text-body-md transition-all duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+                Users
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-body-md text-body-md transition-all duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">history</span>
+                Audit Logs
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-body-md text-body-md transition-all duration-150 ease-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="px-6 mt-6">
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2 bg-secondary hover:bg-secondary/90 text-on-secondary rounded-lg font-label-md text-label-md transition-colors duration-150">
+<span class="material-symbols-outlined text-sm">add</span>
+            New Session
+        </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden relative md:ml-64">
+<!-- TopNavBar -->
+<header class="docked full-width top-0 border-b border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-dim shadow-sm flex justify-between items-center px-margin-desktop h-16 w-full z-40 flex-shrink-0">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-opacity duration-150 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary hidden sm:block">MarkIn</h2>
+<div class="relative hidden sm:flex items-center ml-4">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant dark:text-on-tertiary-fixed-variant text-sm">search</span>
+<input class="pl-9 pr-4 py-2 bg-surface-container dark:bg-surface-container-high border border-outline-variant dark:border-outline rounded-lg font-label-md text-label-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all w-64" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary dark:hover:text-secondary-fixed-dim p-2 rounded-full transition-opacity duration-150 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full border border-surface-container-lowest dark:border-surface-dim"></span>
+</button>
+<button class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary dark:hover:text-secondary-fixed-dim p-2 rounded-full transition-opacity duration-150">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="flex items-center gap-3 border-l border-outline-variant dark:border-outline pl-6">
+<button class="hidden sm:block text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary dark:hover:text-secondary-fixed-dim font-label-md text-label-md transition-opacity duration-150">Support</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container dark:bg-secondary flex items-center justify-center text-on-secondary-container dark:text-on-secondary font-bold text-sm overflow-hidden">
+<img alt="Administrator" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD69pmDspmm_hTL3DxbZ1hcGTDX0CXflW5Tz2Fe9EYUps4PAvk4FMnRgeXNpNuaKOfCPkXCIwsbkX_LjhLfDdAHbEAbgd-dHkmc01iNRxe8UPU-URKRYWuE8rQd9sRqLNQf_ffHZgF2VMmNdQjqMKV7H9xSexzf0p3B6xU6cMjPl4i8USCn5RWKOOBqsWmnL-IJPkyJa2mgdoZJFWq0Z2ER8YwGGCqZJD06mFcs6cQd8zpGMXSCeaCHj7xV1rv9e_zJYl1UmS2J3Wo"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 overflow-y-auto p-4 md:p-8">
+<div class="max-w-[container-max] mx-auto space-y-8">
+<!-- Page Actions & Filters -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<h2 class="font-headline-md text-headline-md text-primary-container">Batch Management</h2>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-label-md text-label-md text-primary-container shadow-sm hover:bg-surface-container transition-colors active">
+                            All Batches
+                        </button>
+<button class="px-4 py-2 bg-transparent border border-transparent rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">
+                            Active
+                        </button>
+<button class="px-4 py-2 bg-transparent border border-transparent rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">
+                            Completed
+                        </button>
+</div>
+</div>
+<!-- Bento Grid for Batches -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Batch Card 1 (Live) -->
+<div class="bg-surface-container-lowest rounded-card border border-outline-variant shadow-micro p-5 hover:border-secondary-container/50 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="px-2.5 py-1 bg-error-container text-on-error-container rounded-full font-label-md text-[10px] flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-error rounded-full animate-pulse"></span>
+                                LIVE
+                            </div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary-container mb-1">BCA - 2A</h3>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-1">Data Structures &amp; Algorithms</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">person</span>
+                                Dr. Rahul Sharma
+                            </div>
+<div class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">schedule</span>
+                                10:30 AM - 12:30 PM
+                            </div>
+<div class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">groups</span>
+                                45 / 50 Students
+                            </div>
+</div>
+<div class="pt-4 border-t border-outline-variant/50 flex justify-between items-center">
+<span class="text-xs text-on-surface-variant">Room 201</span>
+<button class="text-secondary font-label-md text-sm hover:underline">View Details</button>
+</div>
+</div>
+<!-- Batch Card 2 -->
+<div class="bg-surface-container-lowest rounded-card border border-outline-variant shadow-micro p-5 hover:border-secondary-container/50 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="px-2.5 py-1 bg-surface-container-high text-on-surface rounded-full font-label-md text-[10px]">
+                                ACTIVE
+                            </div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary-container mb-1">BCA - 1A</h3>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-1">Introduction to Programming</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">person</span>
+                                Prof. Priya Verma
+                            </div>
+<div class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">schedule</span>
+                                02:00 PM - 04:00 PM
+                            </div>
+<div class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">groups</span>
+                                60 / 60 Students
+                            </div>
+</div>
+<div class="pt-4 border-t border-outline-variant/50 flex justify-between items-center">
+<span class="text-xs text-on-surface-variant">Lab 3</span>
+<button class="text-secondary font-label-md text-sm hover:underline">View Details</button>
+</div>
+</div>
+<!-- Add New Batch Card (Ghost) -->
+<div class="bg-transparent rounded-card border-2 border-dashed border-outline-variant p-5 hover:border-secondary hover:bg-surface-container-lowest transition-all cursor-pointer flex flex-col items-center justify-center min-h-[280px] text-on-surface-variant hover:text-secondary group">
+<div class="w-12 h-12 rounded-full bg-surface-variant group-hover:bg-secondary-container flex items-center justify-center mb-4 transition-colors">
+<span class="material-symbols-outlined text-2xl group-hover:text-on-secondary-container">add</span>
+</div>
+<p class="font-label-md text-label-md">Create New Batch</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-margin-mobile py-2 border-t border-outline-variant dark:border-outline shadow-lg bg-surface-container dark:bg-surface-container-lowest z-50 rounded-t-xl pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md active:bg-surface-variant scale-95 active:scale-90 transition-transform p-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md active:bg-surface-variant scale-95 active:scale-90 transition-transform p-2" href="#">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="text-[10px] mt-1">Scanner</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 font-label-md text-label-md active:bg-surface-variant scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">widgets</span>
+<span class="text-[10px] mt-1">Hub</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md active:bg-surface-variant scale-95 active:scale-90 transition-transform p-2" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

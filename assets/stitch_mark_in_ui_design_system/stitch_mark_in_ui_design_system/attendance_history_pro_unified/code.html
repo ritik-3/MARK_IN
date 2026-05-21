@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Attendance History Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for webkit to keep it clean */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e3e2e7; border-radius: 4px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#00051b",
+                        "surface-dim": "#dbd9de",
+                        "secondary-fixed": "#dce1ff",
+                        "tertiary-container": "#181f29",
+                        "surface-tint": "#4b5c91",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#7385bc",
+                        "surface-container": "#efedf2",
+                        "on-secondary-fixed-variant": "#003baf",
+                        "surface-container-high": "#e9e7ec",
+                        "primary-container": "#041b4d",
+                        "on-background": "#1b1b1f",
+                        "on-primary-fixed-variant": "#334577",
+                        "secondary": "#004bda",
+                        "on-tertiary-container": "#7f8793",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-tertiary-fixed": "#151c26",
+                        "surface-bright": "#fbf8fd",
+                        "background": "#fbf8fd",
+                        "surface-variant": "#e3e2e7",
+                        "surface-container-highest": "#e3e2e7",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "secondary-container": "#2864ff",
+                        "surface-container-low": "#f5f3f8",
+                        "on-secondary-fixed": "#00164f",
+                        "surface": "#fbf8fd",
+                        "on-tertiary-fixed-variant": "#404752",
+                        "on-secondary-container": "#f9f7ff",
+                        "on-surface": "#1b1b1f",
+                        "tertiary-fixed": "#dce3f1",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#dbe1ff",
+                        "inverse-on-surface": "#f2f0f5",
+                        "outline-variant": "#c5c6d0",
+                        "on-surface-variant": "#45464f",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#757680",
+                        "tertiary": "#01060e",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#303034",
+                        "inverse-primary": "#b3c5ff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#00174a",
+                        "tertiary-fixed-dim": "#c0c7d4",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-max": "1440px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "code-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "code-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface-variant flex justify-center min-h-screen text-on-surface">
+<!-- Mobile Device Container -->
+<main class="w-full max-w-[400px] h-[850px] max-h-screen bg-surface flex flex-col relative overflow-hidden shadow-2xl md:my-8 md:rounded-[2rem] border border-outline-variant">
+<!-- Header Section -->
+<header class="flex items-center justify-between px-6 py-5 bg-surface z-10 sticky top-0">
+<button class="p-2 -ml-2 rounded-full hover:bg-surface-container transition-colors text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary">Attendance History</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Scrollable Content Canvas -->
+<div class="flex-1 overflow-y-auto px-6 pb-24 flex flex-col gap-8">
+<!-- Metrics Bento Row -->
+<section class="grid grid-cols-2 gap-6">
+<!-- Metric Card 1 -->
+<div class="bg-primary-container rounded-xl p-6 flex flex-col justify-between relative overflow-hidden group">
+<!-- Decorative subtle gradient element -->
+<div class="absolute -right-4 -top-4 w-16 h-16 bg-secondary/20 rounded-full blur-xl group-hover:bg-secondary/30 transition-all"></div>
+<span class="font-label-md text-label-md text-on-primary-container mb-2 uppercase tracking-wider">Overall Presence</span>
+<div class="flex items-end gap-1">
+<span class="font-headline-lg text-headline-lg text-on-primary font-bold">92</span>
+<span class="font-body-md text-body-md text-primary-fixed-dim mb-1">%</span>
+</div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant mb-2 uppercase tracking-wider">Total Classes</span>
+<div class="flex items-end gap-1">
+<span class="font-headline-lg text-headline-lg text-primary font-bold">48</span>
+<span class="font-body-md text-body-md text-outline mb-1">sessions</span>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="flex flex-col relative">
+<h2 class="font-label-md text-label-md text-outline mb-4 uppercase tracking-wider">Recent Activity</h2>
+<!-- Vertical Timeline Line -->
+<div class="absolute left-[19px] top-[40px] bottom-4 w-[2px] bg-surface-container-high rounded-full"></div>
+<div class="flex flex-col gap-6">
+<!-- Timeline Item 1: Present -->
+<div class="flex gap-4 relative z-10">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0 border-4 border-surface shadow-sm">
+<span class="material-symbols-outlined text-secondary" style="font-size: 20px;">check</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0px_1px_3px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-md text-headline-md text-primary font-semibold">Python Morning Batch</h3>
+<span class="font-label-md text-label-md text-outline">Oct 24</span>
+</div>
+<div class="flex items-center justify-between mt-3">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Present</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 09:00 AM
+                                </span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2: Late -->
+<div class="flex gap-4 relative z-10">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 border-4 border-surface shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">schedule</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0px_1px_3px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-md text-headline-md text-primary font-semibold">Data Structures</h3>
+<span class="font-label-md text-label-md text-outline">Oct 23</span>
+</div>
+<div class="flex items-center justify-between mt-3">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-surface-tint"></div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Late</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 09:15 AM
+                                </span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3: Absent -->
+<div class="flex gap-4 relative z-10">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center shrink-0 border-4 border-surface shadow-sm">
+<span class="material-symbols-outlined text-error" style="font-size: 20px;">close</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0px_1px_3px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-md text-headline-md text-primary font-semibold">Web Development</h3>
+<span class="font-label-md text-label-md text-outline">Oct 22</span>
+</div>
+<div class="flex items-center justify-between mt-3">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="font-code-sm text-code-sm text-error">Absent</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> --:--
+                                </span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 4: Present -->
+<div class="flex gap-4 relative z-10">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0 border-4 border-surface shadow-sm">
+<span class="material-symbols-outlined text-secondary" style="font-size: 20px;">check</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-[0px_1px_3px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-md text-headline-md text-primary font-semibold">Python Morning Batch</h3>
+<span class="font-label-md text-label-md text-outline">Oct 21</span>
+</div>
+<div class="flex items-center justify-between mt-3">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Present</span>
+</div>
+<span class="font-code-sm text-code-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 08:55 AM
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Shared Component: BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 rounded-t-xl bg-surface-container dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline shadow-lg flex justify-around items-center px-margin-mobile py-2">
+<!-- Inactive: Home -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant scale-95 active:scale-90 transition-transform active:bg-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<!-- Inactive: Scanner -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant scale-95 active:scale-90 transition-transform active:bg-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">qr_code_scanner</span>
+<span class="font-label-md text-label-md">Scanner</span>
+</button>
+<!-- Active: Hub -->
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">widgets</span>
+<span class="font-label-md text-label-md">Hub</span>
+</button>
+<!-- Inactive: Profile -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant scale-95 active:scale-90 transition-transform active:bg-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+</main>
+</body></html>

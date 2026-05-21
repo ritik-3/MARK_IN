@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MARK_IN Admin Dashboard - Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "error-container": "#ffdad6",
+                "inverse-surface": "#303034",
+                "surface": "#fbf8fd",
+                "on-primary-fixed": "#00174a",
+                "surface-container": "#efedf2",
+                "outline-variant": "#c5c6d0",
+                "inverse-primary": "#b3c5ff",
+                "tertiary-container": "#181f29",
+                "error": "#ba1a1a",
+                "tertiary-fixed-dim": "#c0c7d4",
+                "on-secondary-fixed": "#00164f",
+                "on-tertiary-container": "#7f8793",
+                "surface-container-highest": "#e3e2e7",
+                "primary": "#00051b",
+                "surface-dim": "#dbd9de",
+                "on-secondary": "#ffffff",
+                "on-error-container": "#93000a",
+                "on-primary-container": "#7385bc",
+                "on-secondary-fixed-variant": "#003baf",
+                "on-primary": "#ffffff",
+                "secondary-fixed-dim": "#b6c4ff",
+                "on-tertiary-fixed-variant": "#404752",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#151c26",
+                "on-surface": "#1b1b1f",
+                "surface-container-low": "#f5f3f8",
+                "on-secondary-container": "#f9f7ff",
+                "surface-variant": "#e3e2e7",
+                "secondary-container": "#2864ff",
+                "primary-fixed": "#dbe1ff",
+                "tertiary-fixed": "#dce3f1",
+                "on-background": "#1b1b1f",
+                "secondary": "#004bda",
+                "surface-tint": "#4b5c91",
+                "outline": "#757680",
+                "on-error": "#ffffff",
+                "on-primary-fixed-variant": "#334577",
+                "secondary-fixed": "#dce1ff",
+                "inverse-on-surface": "#f2f0f5",
+                "surface-bright": "#fbf8fd",
+                "primary-container": "#041b4d",
+                "background": "#fbf8fd",
+                "on-surface-variant": "#45464f",
+                "tertiary": "#01060e",
+                "primary-fixed-dim": "#b3c5ff",
+                "surface-container-high": "#e9e7ec",
+                "on-tertiary": "#ffffff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "unit": "4px",
+                "container-max": "1440px",
+                "margin-desktop": "32px"
+        },
+        "fontFamily": {
+                "body-md": ["Inter"],
+                "code-sm": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "body-lg": ["Inter"],
+                "headline-md": ["Inter"],
+                "label-md": ["Inter"],
+                "headline-lg": ["Inter"]
+        },
+        "fontSize": {
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "code-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md flex min-h-screen selection:bg-secondary/20 selection:text-secondary">
+<!-- SideNavBar -->
+<aside class="hidden md:flex bg-surface-container dark:bg-surface-container-low flex-col fixed left-0 top-0 h-screen w-64 border-r border-outline-variant dark:border-outline shadow-sm overflow-y-auto py-margin-desktop z-40 transition-all duration-150 ease-out font-body-md text-body-md">
+<div class="mb-8 px-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-on-secondary shadow-sm shrink-0">
+<span class="material-symbols-outlined" style="font-size: 24px;">domain</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">MarkIn Enterprise</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Admin Console</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary text-on-primary font-label-md py-3 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+      New Session
+    </button>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-3">
+<a class="flex items-center gap-3 px-3 py-2.5 text-secondary dark:text-secondary-fixed-dim font-bold border-r-4 border-secondary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-l-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Sessions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Batches</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span>Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">devices</span>
+<span>Devices</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span>Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</aside>
+<!-- TopNavBar - Mobile & Tablet/Desktop main area header -->
+<div class="flex-1 flex flex-col md:ml-64">
+<header class="bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center px-margin-desktop h-16 w-full z-40 sticky top-0 transition-opacity duration-150 font-label-md text-label-md">
+<div class="flex items-center gap-4 flex-1">
+<button class="md:hidden text-on-surface hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors p-2 -ml-2 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary hidden sm:block md:hidden">MarkIn</h1>
+<!-- Search Bar (on left) -->
+<div class="relative hidden sm:block max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant dark:text-on-tertiary-fixed-variant" style="font-size: 20px;">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container dark:bg-surface-container-low rounded-lg border-none focus:ring-2 focus:ring-secondary/20 outline-none transition-all text-on-surface placeholder:text-on-surface-variant text-body-md h-10" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors p-2 rounded-full hidden sm:block">
+<span class="font-label-md">Support</span>
+</button>
+<div class="flex items-center gap-2 border-r border-outline-variant dark:border-outline pr-4">
+<button class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors p-2 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full ring-2 ring-surface-container-lowest dark:ring-surface-dim"></span>
+</button>
+<button class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors p-2 rounded-full hidden sm:block">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant hover:ring-2 hover:ring-secondary/30 transition-all shrink-0">
+<img alt="Administrator" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiIyy86htzmMoGFY7_-fugFPkFrhwSCBRhDVbVVIxcb4b7t1TdnOZFdjXFoCPMVuNm_t3dYePPwEdHxzXRsTLzmZS42i2CYRxEI8pAMS3JRfxPNk7mEeaeo54R-z2So8L2Dux6DZBgF_XVi328EV7kmhAis5ETFx_lGPPkPzCnVMAemYdyZuhY_fSQwmlKPrWytjXA81A6wtidi93RVFmOo45x4dfg7HtSS2y5hNafq9h-pN9m7-X2wZ6gRuZI2HlA0Md_FqlViZU"/>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-margin-mobile md:p-8 bg-background pb-28 md:pb-8">
+<!-- Top Row: Metric Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<!-- Metric 1 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/60 p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-size: 20px;">group</span>
+<span class="font-body-md font-medium">Total Students</span>
+</div>
+<span class="font-label-md text-[#166534] bg-[#dcfce7] px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 14px;">trending_up</span> +2.4%
+</span>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<span class="font-headline-lg text-headline-lg text-on-surface">12,450</span>
+<span class="text-xs text-on-surface-variant mb-1">Active Students</span>
+</div>
+<!-- Micro chart background -->
+<svg class="absolute bottom-0 left-0 w-full h-16 text-[#166534] opacity-10 group-hover:opacity-20 transition-opacity" preserveaspectratio="none" viewbox="0 0 100 40">
+<path d="M0,40 Q10,30 20,35 T40,20 T60,25 T80,5 T100,10 L100,40 Z" fill="currentColor"></path>
+</svg>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/60 p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-size: 20px;">fact_check</span>
+<span class="font-body-md font-medium">Today's Attendance</span>
+</div>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<span class="font-headline-lg text-headline-lg text-on-surface">94.2%</span>
+<span class="text-xs text-on-surface-variant mb-1">Stable</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mt-4 overflow-hidden relative z-10">
+<div class="bg-secondary h-full rounded-full" style="width: 94.2%"></div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/60 p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-size: 20px;">cast_connected</span>
+<span class="font-body-md font-medium">Active Sessions</span>
+</div>
+<span class="font-label-md text-secondary bg-secondary/10 px-2 py-1 rounded-md">Live</span>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<span class="font-headline-lg text-headline-lg text-on-surface">42</span>
+<span class="text-xs text-on-surface-variant mb-1">Ongoing</span>
+</div>
+<!-- Micro chart background -->
+<svg class="absolute bottom-0 left-0 w-full h-16 text-secondary opacity-10 group-hover:opacity-20 transition-opacity" preserveaspectratio="none" viewbox="0 0 100 40">
+<path d="M0,40 Q15,10 30,25 T60,5 T80,20 T100,0 L100,40 Z" fill="currentColor"></path>
+</svg>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/60 p-5 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-size: 20px;">pending_actions</span>
+<span class="font-body-md font-medium">Pending Leaves</span>
+</div>
+</div>
+<div class="flex items-end justify-between mt-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">18</span>
+<a class="font-label-md text-secondary hover:text-secondary-container transition-colors flex items-center gap-1" href="#">
+  Review all <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Middle Row: Chart & Alerts -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+<!-- Chart Area (8 cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-2xl border border-outline-variant/60 p-6 shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Session Overview</h3>
+<select class="bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-sm text-on-surface-variant outline-none focus:ring-2 focus:ring-secondary/20">
+<option>Today</option>
+<option>This Week</option>
+<option>This Month</option>
+</select>
+</div>
+<div class="flex-1 min-h-[300px] flex items-center justify-center relative">
+<!-- Chart Y-Axis labels & Grid -->
+<div class="absolute inset-0 flex flex-col justify-between py-2">
+<div class="flex items-center gap-4"><span class="w-8 text-right text-xs text-on-surface-variant">200</span><div class="flex-1 h-px bg-outline-variant/30"></div></div>
+<div class="flex items-center gap-4"><span class="w-8 text-right text-xs text-on-surface-variant">150</span><div class="flex-1 h-px bg-outline-variant/30"></div></div>
+<div class="flex items-center gap-4"><span class="w-8 text-right text-xs text-on-surface-variant">100</span><div class="flex-1 h-px bg-outline-variant/30"></div></div>
+<div class="flex items-center gap-4"><span class="w-8 text-right text-xs text-on-surface-variant">50</span><div class="flex-1 h-px bg-outline-variant/30"></div></div>
+<div class="flex items-center gap-4"><span class="w-8 text-right text-xs text-on-surface-variant">0</span><div class="flex-1 h-px bg-outline-variant/30"></div></div>
+</div>
+<!-- Chart X-Axis labels -->
+<div class="absolute bottom-[-24px] left-12 right-0 flex justify-between text-xs text-on-surface-variant px-4">
+<span>8 AM</span>
+<span>10 AM</span>
+<span>12 PM</span>
+<span>2 PM</span>
+<span>4 PM</span>
+<span>6 PM</span>
+<span>8 PM</span>
+</div>
+<!-- Sophisticated Chart Area & Line -->
+<div class="absolute inset-0 left-12 py-2">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 200">
+<defs>
+<lineargradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#004bda" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#004bda" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Area fill -->
+<path d="M0,150 C100,150 150,50 250,80 C350,110 400,60 500,40 C600,20 650,120 750,90 C850,60 900,100 1000,80 L1000,200 L0,200 Z" fill="url(#areaGradient)"></path>
+<!-- Line -->
+<path class="drop-shadow-sm" d="M0,150 C100,150 150,50 250,80 C350,110 400,60 500,40 C600,20 650,120 750,90 C850,60 900,100 1000,80" fill="none" stroke="#004bda" stroke-width="3"></path>
+<!-- Points -->
+<circle cx="250" cy="80" fill="#ffffff" r="4" stroke="#004bda" stroke-width="2"></circle>
+<circle cx="500" cy="40" fill="#ffffff" r="4" stroke="#004bda" stroke-width="2"></circle>
+<circle cx="750" cy="90" fill="#ffffff" r="4" stroke="#004bda" stroke-width="2"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- Recent Alerts (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/60 p-6 shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Alerts</h3>
+<span class="bg-error/10 text-error font-label-md px-2 py-1 rounded-md">3 New</span>
+</div>
+<div class="space-y-4 flex-1 overflow-y-auto pr-2">
+<!-- Alert Item -->
+<div class="flex gap-4 p-3 hover:bg-surface-container-low rounded-xl transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined" style="font-size: 20px;">schedule</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Batch B - Late Arrivals Spike</p>
+<p class="text-sm text-on-surface-variant mt-0.5">12 students marked late within 5 mins.</p>
+<p class="text-xs text-on-surface-variant/70 mt-1">10 mins ago</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="flex gap-4 p-3 hover:bg-surface-container-low rounded-xl transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined" style="font-size: 20px;">phonelink_erase</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Device Binding Reset</p>
+<p class="text-sm text-on-surface-variant mt-0.5">Requested by Sarah Jenkins (CS101).</p>
+<p class="text-xs text-on-surface-variant/70 mt-1">45 mins ago</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="flex gap-4 p-3 hover:bg-surface-container-low rounded-xl transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined" style="font-size: 20px;">wifi_off</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Scanner Offline</p>
+<p class="text-sm text-on-surface-variant mt-0.5">Hall 3 Main Entrance scanner lost connection.</p>
+<p class="text-xs text-on-surface-variant/70 mt-1">2 hours ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Data Table -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/60 shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant/60 flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-md text-headline-md text-on-surface">Live Sessions</h3>
+<button class="font-label-md text-secondary hover:bg-secondary/5 px-4 py-2 rounded-lg transition-colors border border-outline-variant/60 font-medium">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md uppercase tracking-wider text-xs">
+<th class="px-6 py-4 font-semibold">Batch Name</th>
+<th class="px-6 py-4 font-semibold">Trainer</th>
+<th class="px-6 py-4 font-semibold">Start Time</th>
+<th class="px-6 py-4 font-semibold">Status</th>
+<th class="px-6 py-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 font-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-4 font-medium text-on-surface">Engineering Yr 2 - Sec A</td>
+<td class="px-6 py-4 text-on-surface-variant flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center text-xs">AG</div>
+  Dr. Alan Grant
+</td>
+<td class="px-6 py-4 text-on-surface-variant">09:00 AM</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#dcfce7] text-[#166534] font-medium text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-[#166534]"></span> In Progress
+</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-secondary p-1.5 rounded-lg hover:bg-surface-container transition-colors opacity-0 group-hover:opacity-100"><span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-4 font-medium text-on-surface">Data Structures 101</td>
+<td class="px-6 py-4 text-on-surface-variant flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center text-xs">ES</div>
+  Prof. Ellie Sattler
+</td>
+<td class="px-6 py-4 text-on-surface-variant">10:30 AM</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#dcfce7] text-[#166534] font-medium text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-[#166534]"></span> In Progress
+</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-secondary p-1.5 rounded-lg hover:bg-surface-container transition-colors opacity-0 group-hover:opacity-100"><span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-4 font-medium text-on-surface">Cybersecurity Fundamentals</td>
+<td class="px-6 py-4 text-on-surface-variant flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center text-xs">IM</div>
+  Ian Malcolm
+</td>
+<td class="px-6 py-4 text-on-surface-variant">11:00 AM</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#fef9c3] text-[#854d0e] font-medium text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-[#854d0e] animate-pulse"></span> Starting Soon
+</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-secondary p-1.5 rounded-lg hover:bg-surface-container transition-colors opacity-0 group-hover:opacity-100"><span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar - Mobile Only -->
+<nav class="md:hidden bg-surface-container-lowest border-t border-outline-variant shadow-lg fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-20">
+<a class="flex flex-col items-center justify-center text-secondary px-4 py-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-medium mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary px-4 py-2 transition-colors" href="#">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="text-[10px] font-medium mt-1">Scanner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary px-4 py-2 transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-[10px] font-medium mt-1">Hub</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary px-4 py-2 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

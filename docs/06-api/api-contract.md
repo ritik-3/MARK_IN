@@ -241,10 +241,59 @@ See [device-binding-protocol.md](../07-security/device-binding-protocol.md) for 
   - Auth: Student role only (returns only their own data).
 
 - **PUT /api/v1/attendance/{id}** — Admin corrects an attendance record.
-  - Request: `{"status": "present|late|absent", "reason": ""}`
+  - Request: `{"status": "present|late|absent|excused", "reason": ""}`
   - Response: updated attendance object
   - Auth: Admin or Super Admin.
   - Side effect: Creates AuditLog entry with old_values, new_values, and reason.
+
+---
+
+## Holidays
+
+- **GET /api/v1/holidays?from=&to=&cursor=&limit=**
+  - Response: `{"results": [...], "next_cursor": ""}`
+  - Auth: Any authenticated user.
+
+- **GET /api/v1/holidays/{id}**
+  - Response: `{"id": "", "date": "", "name": "", "type": "", "created_at": ""}`
+  - Auth: Any authenticated user.
+
+- **POST /api/v1/holidays**
+  - Request: `{"date": "", "name": "", "type": "national|institute|custom"}`
+  - Response: created holiday object
+  - Auth: Admin or Super Admin.
+
+- **PUT /api/v1/holidays/{id}**
+  - Request: `{"date": "", "name": "", "type": "national|institute|custom"}`
+  - Response: updated holiday object
+  - Auth: Admin or Super Admin.
+
+- **DELETE /api/v1/holidays/{id}**
+  - Response: `{"status": "deleted"}`
+  - Auth: Admin or Super Admin.
+
+---
+
+## Leave Requests
+
+- **GET /api/v1/leaves?student_id=&session_id=&status=&cursor=&limit=**
+  - Response: `{"results": [...], "next_cursor": ""}`
+  - Auth: Admin, Super Admin, assigned Trainer, or the student themselves.
+
+- **GET /api/v1/leaves/{id}**
+  - Response: `{"id": "", "student_id": "", "session_id": "", "reason": "", "status": "", "reviewed_by": "", "reviewed_at": "", "created_at": "", "updated_at": ""}`
+  - Auth: Admin, Super Admin, assigned Trainer, or the student themselves.
+
+- **POST /api/v1/leaves** — Student requests leave.
+  - Request: `{"session_id": "", "reason": ""}`
+  - Response: created leave request object (status = pending)
+  - Auth: Student role only.
+
+- **PUT /api/v1/leaves/{id}/review** — Admin reviews leave request.
+  - Request: `{"status": "approved|rejected"}`
+  - Response: updated leave request object
+  - Auth: Admin or Super Admin.
+  - Side effect: If `approved`, sets corresponding `Attendance.status` to `excused`. Creates AuditLog entry.
 
 ---
 

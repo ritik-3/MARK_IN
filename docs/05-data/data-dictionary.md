@@ -161,7 +161,7 @@ Defines recurring time rules for session auto-generation.
 | id | uuid | PK | yes | |
 | student_id | uuid FK → Student | yes | no | |
 | session_id | uuid FK → Session | yes | no | |
-| status | enum | yes | no | `present \| late \| absent` |
+| status | enum | yes | no | `present \| late \| absent \| excused` |
 | scanned_at | datetime | yes | no | Device-reported timestamp |
 | source | enum | yes | no | `online \| offline` |
 | device_id | string | yes | no | Scanner device identifier |
@@ -174,6 +174,39 @@ Defines recurring time rules for session auto-generation.
 - Unique on `(student_id, session_id)` — one record per student per session.
 - `client_scan_id` is unique — server returns existing record on duplicate.
 - `status = late` if `scanned_at > session.start_time + grace_period_min`.
+
+---
+
+## Holiday
+
+| Field | Type | Required | Unique | Notes |
+|-------|------|----------|--------|-------|
+| id | uuid | PK | yes | |
+| date | date | yes | yes | The date of the holiday |
+| name | string | yes | no | e.g., "Diwali", "Republic Day" |
+| type | enum | yes | no | `national \| institute \| custom` |
+| created_at | datetime | yes | no | Auto-set |
+
+---
+
+## LeaveRequest
+
+| Field | Type | Required | Unique | Notes |
+|-------|------|----------|--------|-------|
+| id | uuid | PK | yes | |
+| student_id | uuid FK → Student | yes | no | |
+| session_id | uuid FK → Session | yes | no | The session the student is requesting leave for |
+| reason | string | yes | no | Reason for the leave |
+| status | enum | yes | no | `pending \| approved \| rejected` |
+| reviewed_by | uuid FK → User | no | no | Admin who approved/rejected |
+| reviewed_at | datetime | no | no | Timestamp of review |
+| created_at | datetime | yes | no | Auto-set |
+| updated_at | datetime | yes | no | Auto-set |
+
+**Workflow:**
+- Student creates request (`status = pending`).
+- Admin reviews and updates `status` to `approved` or `rejected`.
+- If `approved`, the system automatically sets the student's `Attendance` record for that session to `status = excused`.
 
 ---
 
