@@ -11,9 +11,17 @@
 - id: string, primary key.
 - name: string, required.
 - batch_id: string, required.
-- qr_token: string, unique, required.
 - status: string, active|inactive.
 - created_at: datetime.
+
+## DeviceBinding
+- id: string, primary key.
+- student_id: string, required, unique.
+- device_id: string, required.
+- device_public_key: string, required, unique.
+- status: string, active|revoked.
+- bound_at: datetime, required.
+- revoked_at: datetime, optional.
 
 ## Batch
 - id: string, primary key.
@@ -28,6 +36,14 @@
 - start_time: datetime, required.
 - end_time: datetime, required.
 - status: string, scheduled|closed.
+
+## SessionQrToken
+- id: string, primary key.
+- session_id: string, required.
+- student_id: string, required.
+- token: string, required, unique.
+- expires_at: datetime, required.
+- issued_at: datetime, required.
 
 ## Attendance
 - id: string, primary key.

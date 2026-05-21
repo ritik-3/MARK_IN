@@ -21,7 +21,7 @@
 
 ## Usability
 - One-tap scan workflow with clear success/error feedback.
-- Mobile-first UI for trainers; responsive admin UI.
+- Mobile-first UI for students and scanner devices; responsive admin UI.
 - Minimal training required for trainers and admins.
 
 ## Observability

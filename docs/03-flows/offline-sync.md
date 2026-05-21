@@ -17,6 +17,7 @@
 ## Conflict Handling
 - If server returns duplicate_scan, mark local entry as resolved.
 - If server returns outside_session, flag for admin review.
+- If server returns qr_expired, flag for admin review.
 
 ## Clock Skew
 - Send device time and server time; store both for audit.

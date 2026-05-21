@@ -12,8 +12,8 @@ Build a QR-based attendance system for a single-branch training institute (~500 
 
 ## Scope
 In-scope:
-- Student QR generation and distribution.
-- Trainer scanner app with session validation.
+- Student app for short-lived session QR.
+- Scanner app with session validation (Phase 1 on trainer/secondary phones).
 - Admin portal for students, batches, schedules, reports.
 - Audit trail and basic anti-fraud controls.
 

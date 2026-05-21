@@ -10,29 +10,32 @@ Manual attendance is slow, inaccurate, and vulnerable to proxy scanning. Trainer
 - Owner/Management: wants operational efficiency and scalability.
 
 ## MVP Scope (Must-Have)
-- Student QR ID (static token per student).
-- Trainer scanner app (mobile/web).
+- Student app shows short-lived session QR.
+- Trainer/secondary phone scanner app (mobile/web) for Phase 1 pilot.
+- Device binding for student accounts (one account per device).
 - Session scheduling and validation.
 - Attendance recording with status (Present/Late).
 - Admin portal with reports and export.
-- Basic anti-fraud (duplicate scan prevention, optional photo preview).
-- Secure authentication for trainers/admins.
+- Basic anti-fraud (duplicate scan prevention, device binding).
+- Secure authentication for students/admins.
 
 ## Out of Scope (MVP)
-- Facial recognition or biometrics.
+- Door IoT device rollout (Phase 2).
+- Facial recognition or biometrics (Phase 3).
 - Geofencing or GPS checks.
 - Parent/student mobile app beyond basic view.
 - Full ERP, billing, or LMS features.
 
 ## Functional Requirements (Prioritized)
-1. Scan QR to mark attendance for the active session. (High)
-2. Validate session time and batch before marking present. (High)
+1. Student app generates short-lived session QR for active sessions. (High)
+2. Scanner device reads QR to mark attendance for the active session. (High)
 3. Admin portal to manage students, batches, and schedules. (High)
-4. Attendance logs with edit audit trail. (Medium)
-5. Reports and export (CSV/PDF). (High)
-6. Late detection with configurable grace period. (Medium)
-7. Student portal view of attendance history. (Medium)
-8. Offline scan queue with sync and dedup. (Medium)
+4. Device binding: one student account per device, with admin reset flow. (High)
+5. Attendance logs with edit audit trail. (Medium)
+6. Reports and export (CSV/PDF). (High)
+7. Late detection with configurable grace period. (Medium)
+8. Student portal view of attendance history. (Medium)
+9. Offline scan queue with sync and dedup. (Medium)
 
 ## Non-Functional Expectations
 - Scan feedback in <= 1 second.
@@ -45,15 +48,17 @@ Manual attendance is slow, inaccurate, and vulnerable to proxy scanning. Trainer
 ## Dependencies
 - Student data source (CSV import or existing system).
 - Accurate batch schedules.
-- Trainer devices with cameras.
+- Student phones for QR display.
+- Trainer/secondary phones as scanner devices (Phase 1).
 - Reliable hosting and database.
 
 ## Rollout Plan
-- Week 1: Pilot one batch and 1-2 trainers.
+- Week 1: Pilot one batch with trainer/secondary phone scanning.
 - Week 2: Fix UX issues and validate scan accuracy.
 - Week 3: Train admins and finalize reporting.
 - Week 4: Full rollout across batches.
-- Month 2: Monitor KPIs and refine rules.
+- Phase 2: Introduce door IoT devices after MVP stability.
+- Phase 3: Add optional face scan confirmation if required.
 
 ## Analytics KPIs
 - Attendance rate per session and batch.

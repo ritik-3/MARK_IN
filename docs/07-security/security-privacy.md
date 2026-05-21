@@ -9,18 +9,19 @@
 - For minors, obtain guardian consent and document data usage.
 
 ## Authentication
-- Role-based login for trainers and admins.
+- Role-based login for students, trainers/scanners, and admins.
 - Strong password policy and short session TTLs.
 - MFA for admin accounts if possible.
+- Device binding via WebCrypto key pairs stored on the student device.
 
 ## Authorization
-- Trainers can access only their assigned batches and sessions.
+- Trainers/scanners can access only their assigned batches and sessions.
 - Admin edits require audit logging and justification.
 
 ## Encryption
 - TLS for all network traffic.
 - Encrypt sensitive fields at rest in the database.
-- Encrypt offline cache on trainer devices.
+- Encrypt offline cache on scanner devices.
 
 ## Logging and Auditing
 - Immutable audit log for scans, edits, and overrides.

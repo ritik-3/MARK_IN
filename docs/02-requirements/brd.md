@@ -12,7 +12,7 @@ A mid-size Indian training institute (single branch, ~500 students) uses manual,
 
 ## Stakeholders
 - Students: present QR for check-in; expect confirmation and fairness.
-- Trainers: scan QRs quickly without disrupting class.
+- Trainers/Scanners: use a scanner device in Phase 1 pilot.
 - Admins: manage batches, schedules, students, and reports.
 - Owners/Management: track KPIs, ROI, and readiness for scale.
 
@@ -20,7 +20,8 @@ A mid-size Indian training institute (single branch, ~500 students) uses manual,
 In-scope:
 - QR-based check-in for classes.
 - Student registry, batch scheduling, and session validation.
-- Trainer scanner app (mobile or web).
+- Student app for short-lived session QR.
+- Scanner app (Phase 1) on trainer/secondary phones.
 - Admin dashboards and reports.
 - Audit trail for corrections.
 
@@ -30,12 +31,13 @@ Out-of-scope (initial):
 - Complex leave management.
 
 ## Business Requirements
-- Unique QR per student (printed ID or app).
+- Short-lived session QR per student (displayed in app).
 - Session-aware validation (time window and correct batch).
-- Trainer workflow: select session, scan students, view success/errors.
+- Scanner workflow: select session, scan students, view success/errors.
+- Device binding: one student account per device, admin reset for replacements.
 - Admin workflow: manage users/batches/schedules, correct attendance.
 - Reports: daily, batch-wise, and student-wise; exportable.
-- Basic anti-fraud controls (duplicate scan blocking, optional photo preview).
+- Basic anti-fraud controls (duplicate scan blocking, device binding).
 - Offline capture with later sync.
 - Integration/export options for existing student data systems.
 

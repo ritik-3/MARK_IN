@@ -1,7 +1,7 @@
 # UI Screens
 
-## Trainer App
-- Login: trainer authentication.
+## Scanner App (Phase 1)
+- Login: scanner authentication.
 - Session select: list of active or upcoming sessions.
 - Scanner: camera view with scan feedback.
 - Session summary: list of scanned students and counts.
@@ -16,8 +16,10 @@
 - Reports: export and KPI views.
 - Audit logs: view edits and overrides.
 - Settings: roles, retention, and system preferences.
+- Device bindings: view and reset student device bindings.
 
 ## Student Portal
 - Login: student authentication.
 - Attendance history: list of sessions and status.
 - Attendance summary: percentage and trends.
+- Session QR: short-lived QR display for current session.

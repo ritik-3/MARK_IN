@@ -7,6 +7,9 @@
 - POST /api/token/refresh
   - Request: {"refresh": ""}
   - Response: {"access": ""}
+- POST /api/device/bind
+  - Request: {"device_public_key": "", "device_id": ""}
+  - Response: {"status": "bound"}
 
 Auth header for protected endpoints:
 - Authorization: Bearer <access>
@@ -23,6 +26,9 @@ Auth header for protected endpoints:
 - POST /api/sessions
 
 ## Attendance
+- POST /api/attendance/qr
+  - Request: {"session_id": "", "device_id": ""}
+  - Response: {"qr_token": "", "expires_at": ""}
 - POST /api/attendance/scan
   - Request: {"qr_token": "", "session_id": "", "scanned_at": "", "device_id": "", "client_scan_id": ""}
   - Response: {"status": "present|late", "student_name": "", "attendance_id": "", "server_time": ""}
@@ -42,7 +48,11 @@ Common codes:
 - 403 forbidden
 - 404 not_found
 - 409 duplicate_scan
+- 409 device_mismatch
+- 409 device_unbound
 - 422 outside_session
+- 422 qr_expired
+- 422 qr_invalid
 
 ## API Error Catalog (Examples)
 - invalid_request
@@ -55,3 +65,11 @@ Common codes:
   - Example: {"code": "duplicate_scan", "message": "Attendance already recorded", "details": {"attendance_id": ""}}
 - outside_session
   - Example: {"code": "outside_session", "message": "No active session", "details": {"session_id": ""}}
+- device_mismatch
+  - Example: {"code": "device_mismatch", "message": "Device not bound to student", "details": {"device_id": ""}}
+- device_unbound
+  - Example: {"code": "device_unbound", "message": "No device bound for student", "details": {"student_id": ""}}
+- qr_expired
+  - Example: {"code": "qr_expired", "message": "QR token expired", "details": {"expires_at": ""}}
+- qr_invalid
+  - Example: {"code": "qr_invalid", "message": "QR token invalid", "details": {"qr_token": ""}}

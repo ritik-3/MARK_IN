@@ -25,6 +25,8 @@
 - Database connectivity test.
 - Redis ping check.
 - Scan API test with a sample token.
+- Device binding endpoint test.
+- Session QR issuance test.
 - Export generation test.
 
 ## Escalation

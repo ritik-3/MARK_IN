@@ -7,15 +7,15 @@
 
 ## Attackers
 - Students attempting proxy attendance.
-- Rogue or careless trainers.
+- Rogue or careless scanners.
 - External attackers seeking data or disruption.
 - Device thieves with access to cached scans.
 
 ## Threats and Mitigations
 - Proxy attendance via QR sharing.
-  - Mitigation: session validation, duplicate scan blocking, optional photo preview.
+  - Mitigation: short-lived session QR, device binding, duplicate scan blocking, Phase 3 face scan.
 - Replay of old scans.
-  - Mitigation: session-specific validation and idempotent record keys.
+  - Mitigation: short-lived QR expiry, session validation, and idempotent record keys.
 - Clock tampering during offline scans.
   - Mitigation: compare device timestamps with server time on sync.
 - Duplicate sync submissions.

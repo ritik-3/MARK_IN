@@ -1,7 +1,8 @@
 # Tech Stack
 
 ## Frontend
-- Trainer PWA: React + Vite, html5-qrcode, and Tailwind CSS.
+- Student QR PWA: React + Vite, WebCrypto device binding, and Tailwind CSS.
+- Scanner PWA: React + Vite, html5-qrcode, and Tailwind CSS.
 - Admin portal: React + Vite with a component library (e.g., Radix UI).
 - State and data: TanStack Query for API caching.
 
@@ -25,7 +26,7 @@
 
 ## QR and Media
 - QR scan: html5-qrcode for camera scanning.
-- QR generate: qrcode library for tokens and cards.
+- QR generate: qrcode library for short-lived session tokens.
 
 ## Hosting and Infrastructure
 - Web server: Apache 2.4 with mod_wsgi (daemon mode).

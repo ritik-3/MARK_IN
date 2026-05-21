@@ -4,7 +4,7 @@
 
 This report analyzes a **QR-code attendance solution** where each DDA student has a personal QR code scanned by staff to register attendance. We conducted **market, product, operational, and technical** research to inform a robust design. In the market, we found many QR attendance tools—**OneTap**, **Scanix**, **Attendance Kiosk (Cobek)**, **Clappia** (no-code), **Timenox**, etc.—each with features like dynamic QR codes, scheduling rules, reporting, and anti-fraud measures【2†L569-L572】【7†L94-L102】. For example, OneTap (event check-in) lets you restrict check-ins by time/location【2†L569-L572】, while Scanix (education) generates a unique QR per lecture【40†L1-L4】. Timenox (Indian app) adds GPS/device binding and optional selfies【26†L121-L129】. Clappia’s tutorials stress **session-specific QR codes** plus time and GPS validation to prevent proxy check-ins【12†L129-L138】.
 
-**Key findings:** A successful DDA solution must be *schedule-aware* (no check-ins outside class times), support offline/low-connectivity use, prevent proxy scanning, and integrate with DDA’s batch schedules. Existing systems highlight features we should adopt (dynamic QR, audit logs, location checks, admin controls) and avoid (overly generic event flows, heavyweight integrations). We recommend starting with a **static-but-unique QR per student** (printed ID or app), a trainer-scanner app, and logic that confirms “class in session” before marking present. Future versions can add dynamic QRs, photo/GPS, and deeper integrations.
+**Key findings:** A successful DDA solution must be *schedule-aware* (no check-ins outside class times), support offline/low-connectivity use, prevent proxy scanning, and integrate with DDA’s batch schedules. Existing systems highlight features we should adopt (session QR, audit logs, device binding, admin controls) and avoid (overly generic event flows, heavyweight integrations). We recommend starting with a **short-lived session QR per student** (generated in the student app), a Phase 1 scanner app on a trainer/secondary phone, and logic that confirms “class in session” before marking present. Phase 2 can add door IoT scanners, and Phase 3 can add face scan as a second factor.
 
 We include a detailed comparison of competitors (features, pricing, etc.), a prioritized **MVP feature list and roadmap**, data models and APIs (with Mermaid diagrams), plus SOPs and anti-abuse strategies. The result is a plan for a **polished product-level attendance system tailored to DDA’s operations** rather than a basic QR check-in app.
 
@@ -50,7 +50,7 @@ The table below compares key aspects:
 ### Implications for DDA
 
 - **Regulated Check-in Times:** Solutions emphasize *schedule-aware* gating (e.g. allow check-ins only during class hours)【2†L569-L572】【12†L129-L138】. DDA should similarly validate against class schedules to avoid false entries.  
-- **Student vs Visitor Model:** Unlike event check-in, DDA treats students as registered users. We need static QR (printed/app) per student, not open links.  
+- **Student vs Visitor Model:** Unlike event check-in, DDA treats students as registered users. We need short-lived session QR with device binding, not open links.  
 - **Security Layers:** Many vendors add GPS and photo for fraud prevention【26†L61-L69】【12†L129-L138】. If needed, DDA could later require geo-fencing on campus or random photo ID matches.  
 - **Reporting Needs:** Real-time dashboards and detailed reports are standard【5†L98-L104】【41†L1-L4】. DDA will want attendance % per student, alerts for low attendance, and exportable logs.  
 - **Integrations:** Existing tools integrate with LMS/ERP【7†L109-L118】【31†L48-L53】. For DDA, integration may include fee management or student information systems in future.  
@@ -58,10 +58,10 @@ The table below compares key aspects:
 
 ### Risks / Edge Cases
 
-- **Proxy Attendance:** Students sharing QRs or printing others’ QRs to cheat. Dynamic session codes or one-time tokens can mitigate this【12†L129-L138】.  
+- **Proxy Attendance:** Students sharing QRs or printing others’ QRs to cheat. Short-lived session QR plus device binding can mitigate this【12†L129-L138】.  
 - **No-Show Scan:** A student scanning outside scheduled class should be rejected. Must precisely track class times and enforce them.  
 - **Multiple Scans:** Scanner should ignore duplicate scans (same student cannot “double-attend” a session)【36†L408-L412】.  
-- **Lost or Damaged QR:** Need a process to reissue or lookup student by ID.  
+- **Lost Phone:** Need a process to reset device binding and re-bind on a new device.  
 - **Offline Scanning:** Internet outages can disrupt cloud access. The app should queue scans offline (IndexedDB or service-worker) and sync when online. AgileSoft touts “offline capability”【31†L66-L75】.  
 - **Data Privacy:** QR tokens should not expose personal data. Use hashed or opaque tokens (e.g. UUIDs, JWTs) stored server-side, as illustrated by one system using SHA-256 hashes【36†L408-L412】.  
 - **Device Compatibility:** Smartphone webcams vary; ensure the scanner library (e.g. html5-qrcode) works across Android/iOS browsers. Some systems use a native app for reliability.  
@@ -80,7 +80,7 @@ The table below compares key aspects:
 Analyze requirements and design considerations for the DDA attendance product itself, informed by competitive products and pedagogy. Define an **MVP feature set** and future roadmap.
 
 ### Methodology  
-- Identified core workflows (trainer-scans-student) and differentiated from typical event check-ins.  
+- Identified core workflows (student displays short-lived QR, scanner reads) and differentiated from typical event check-ins.  
 - Compiled competitor features (table above) and vendor advice (blogs, docs) to spot best practices.  
 - Consulted education tech literature on attendance challenges【22†L410-L419】【33†L81-L88】.  
 
@@ -89,20 +89,22 @@ Analyze requirements and design considerations for the DDA attendance product it
 Based on market review and DDA’s needs, key features emerge:
 
 - **Session Validation:** Must check “class is in session” before accepting scans. E.g. one app rejects check-in when no class is scheduled【36†L408-L412】.  
-- **Individual QR per Student:** Unlike one-room scanning, each student carries a unique QR (printed ID or mobile). Trainer scans each QR sequentially.  
+- **Individual QR per Student:** Each student uses the app to display a short-lived session QR; the scanner device reads it sequentially.  
 - **Status Tracking:** Record Present/Absent (and maybe Late/Excused) per session. Many systems allow editing after the fact【5†L98-L104】.  
 - **Real-Time Dashboard:** Show current attendance status live (e.g. a list of scanned students) and summary reports【28†L30-L34】.  
 - **Batch/Class Organization:** Data model must link sessions to DDA batches and instructors (like Proctur’s batch-centric model【33†L81-L88】).  
 - **Notifications:** Optionally inform students or admins of low attendance via SMS/app (as Scanix and AgileSoft suggest)【5†L98-L104】【31†L198-L206】.  
 
 **MVP Feature List (Priority)**:
-1. **Student Registry:** Manage student profiles with IDs and assigned batches. Store a QR token for each.  
+1. **Student Registry:** Manage student profiles with IDs and assigned batches.  
 2. **Class Scheduling:** Define batches and session times (days, start/end).  
-3. **Scanner App:** Web or mobile app for trainer: login, select class, scan QR, show immediate feedback. (Use an HTML5 QR library as in the example【36†L398-L402】.)  
-4. **Attendance Recording:** Create an attendance record (present status and timestamp) for each scan, with checks to avoid duplicates【36†L408-L412】.  
-5. **Schedule Enforcement:** If scanned outside class time or wrong batch, display “No active class” or error. (Clappia emphasizes time-gated codes【12†L129-L138】.)  
-6. **Reports Dashboard:** Admin/teacher view of attendance by student and session. Ability to export (CSV/Excel).  
-7. **Admin Panel:** Add/edit students, batches, sessions, and correct attendance if needed.
+3. **Student QR App:** Student logs in on a bound device and requests a short-lived session QR.  
+4. **Scanner App (Phase 1):** Web or mobile app on a trainer/secondary phone: login, select class, scan QR, show immediate feedback. (Use an HTML5 QR library as in the example【36†L398-L402】.)  
+5. **Attendance Recording:** Create an attendance record (present status and timestamp) for each scan, with checks to avoid duplicates【36†L408-L412】.  
+6. **Schedule Enforcement:** If scanned outside class time or wrong batch, display “No active class” or error. (Clappia emphasizes time-gated codes【12†L129-L138】.)  
+7. **Device Binding:** One student account per device, with admin reset for replacements.  
+8. **Reports Dashboard:** Admin/teacher view of attendance by student and session. Ability to export (CSV/Excel).  
+9. **Admin Panel:** Add/edit students, batches, sessions, and correct attendance if needed.
 
 **Level-2 (V2) Features**:
 - Late detection and Excused statuses. (E.g. mark if scanned after grace period.)  
@@ -113,8 +115,8 @@ Based on market review and DDA’s needs, key features emerge:
 
 **Level-3 (V3) Features**:
 - **Offline Sync:** Scanner app caches scans offline if no network, then syncs when online. (Stated by AgileSoft as a key need【31†L66-L75】.)  
-- **Biometric/Photo:** Optional student photo capture on scan for identity (some vendors do this for fraud).  
-- **Dynamic QR Mode:** Instead of static per student, generate a new QR for each session that students must scan (as in Scanix’s teacher-driven model【40†L1-L4】). This is more complex but more secure.  
+- **Door IoT Scanners (Phase 2):** Replace the scanner phone with fixed door devices.  
+- **Biometric/Photo (Phase 3):** Optional face scan confirmation after QR for higher assurance.  
 - **Integration:** API/webhooks to DDA’s SIS/ERP or notification systems.  
 - **Analytics:** Attendance trends, faculty reports, at-risk student alerts (per AgileSoft’s analytics vision【31†L149-L158】).  
 
@@ -128,7 +130,7 @@ Estimated Effort: MVP (4–6 weeks dev), V2 (4–8 weeks), V3 (8+ weeks; some op
 
 ### Risks / Edge Cases
 
-- **Duplicate Tokens:** Ensure QR tokens are unique (use GUID/UUID, and DB unique constraint as in [36†L408-L412]).  
+- **Duplicate Tokens:** Ensure session QR tokens are unique and expire quickly.  
 - **Session Overlap:** If a batch has multiple overlapping sessions, the scanner should use context (batch/class) to disambiguate.  
 - **Missed Scans:** If a student forgets to scan, define if late arrivals are allowed to scan mid-class or only until class start.  
 - **Device Failure:** Plan for hardware issues (backup scanner devices or temporary roll-call).  
@@ -163,7 +165,7 @@ Understand DDA’s classroom processes, trainer & student workflows, and operati
 
 ### Implications for DDA
 
-- **Workflow:** Proposed flow: (1) Trainer opens scanning app at class start; (2) Student shows QR to trainer; (3) Trainer scans each in seconds; (4) System confirms “present” or flags error; (5) After class, trainer closes session.   
+- **Workflow:** Proposed flow: (1) Student app generates a short-lived session QR; (2) Scanner device (Phase 1) scans at entry; (3) System confirms “present” or flags error; (4) Scanner ends session if needed.   
 - **Error Handling:** If a scan fails (invalid QR or wrong session), prompt trainer to retry or note exception. Possibly allow manual entry by student ID as fallback (as Attendance Kiosk allows manual input【28†L85-L94】).  
 - **Integration with Schedules:** The system must tie attendance to specific session records so an admin can query “who was present on March 5 for Python class”. This fits a **session-based model** rather than simple daily marks.  
 - **SOPs for Trainers/Admin:** See Section 5 for suggested Standard Operating Procedures to train staff.
@@ -202,22 +204,36 @@ Determine the technical architecture, tools, and security for building the QR at
 
 - **Offline Sync:** Implement a service worker and IndexedDB to queue scan events when offline. On reconnection, sync to server. AgileSoft highlights offline capability【31†L66-L75】. All scanned data should be time-stamped and stored with local fallback. 
 
-- **Authentication:** Use secure login (email/password or SSO like Google) for trainers/admins. Each user’s session should be tied to an instructor and their classes (as OneTap uses SSO【2†L605-L610】).  
+- **Authentication:** Use secure login for students, scanners, and admins. Students bind to a device key (WebCrypto) and request short-lived session QR tokens; scanner access remains role-restricted.  
 
 - **Data Model:** Key tables (fields in parentheses):
-  - **Students** (id PK, name, qr_token, batch_id, [photo_url])  
-  - **Batches** (id PK, name, schedule info, instructor_id)  
-  - **Sessions** (id PK, batch_id FK, start_time, end_time, date)  
-  - **Attendance** (id PK, student_id FK, session_id FK, status ENUM, timestamp)  
-  - **Users** (id PK, name, role [Admin/Trainer], etc.)  
+    - **Students** (id PK, name, batch_id, [photo_url])  
+    - **DeviceBindings** (id PK, student_id FK, device_public_key, status)  
+    - **SessionQrTokens** (id PK, session_id FK, student_id FK, token, expires_at)  
+    - **Batches** (id PK, name, schedule info, instructor_id)  
+    - **Sessions** (id PK, batch_id FK, start_time, end_time, date)  
+    - **Attendance** (id PK, student_id FK, session_id FK, status ENUM, timestamp)  
+    - **Users** (id PK, name, role [Admin/Scanner/Student], etc.)  
 
 ```mermaid
 erDiagram
     STUDENT {
         int id PK "Student ID"
         string name
-        string qr_token
         int batch_id FK
+    }
+    DEVICE_BINDING {
+        int id PK
+        int student_id FK
+        string device_public_key
+        string status
+    }
+    SESSION_QR_TOKEN {
+        int id PK
+        int session_id FK
+        int student_id FK
+        string token
+        datetime expires_at
     }
     BATCH {
         int id PK "Batch/Course"
@@ -244,47 +260,50 @@ erDiagram
         string email
     }
     STUDENT }o--o| BATCH : "attends"
+    STUDENT ||--|| DEVICE_BINDING : "has"
+    SESSION ||--o{ SESSION_QR_TOKEN : "issues"
     BATCH ||--o{ SESSION : "has"
     SESSION ||--o{ ATTENDANCE : "records"
     STUDENT ||--o{ ATTENDANCE : "has"
     TRAINER ||--o{ BATCH : "teaches"
 ```
 
-- **API Endpoints:** (Assuming a RESTful JSON API)
-  - `POST /api/login` – Authenticate user.
-  - `GET /api/students` (list, filter by batch).
-  - `GET /api/batches` – list batches/schedule.
-  - `POST /api/attendance/scan` – (scanner app sends `{qr_token, timestamp}`) returns student info or error.
-  - `POST /api/attendance` – manual override (create/edit attendance).
-  - `GET /api/attendance?session_id=X` – fetch attendance for a session.
-  - `GET /api/reports/attendance?batch_id=X&date=Y` – exportable data.
+**API Endpoints:** (Assuming a RESTful JSON API)
+    - `POST /api/login` – Authenticate user.
+    - `POST /api/device/bind` – Bind student device key.
+    - `GET /api/students` (list, filter by batch).
+    - `GET /api/batches` – list batches/schedule.
+    - `POST /api/attendance/qr` – issue short-lived session QR.
+    - `POST /api/attendance/scan` – (scanner app sends `{qr_token, session_id, timestamp}`) returns student info or error.
+    - `POST /api/attendance` – manual override (create/edit attendance).
+    - `GET /api/attendance?session_id=X` – fetch attendance for a session.
+    - `GET /api/reports/attendance?batch_id=X&date=Y` – exportable data.
   
-A typical scan flow: Trainer selects a session → scanner reads QR (decodes to `qr_token`) → app sends it to `POST /api/attendance/scan` with current session ID → server checks that token exists and that student is in this batch and session is active. If valid, it creates an Attendance record or marks presence. It then responds with success or an error (invalid/not-in-class/duplicate)【36†L408-L412】. Sequence diagram:
+A typical scan flow: Student requests a short-lived session QR → scanner reads the QR → app sends it to `POST /api/attendance/scan` with session ID → server checks QR validity, device binding, and session status. If valid, it creates an Attendance record or marks presence. It then responds with success or an error (invalid/not-in-class/duplicate)【36†L408-L412】. Sequence diagram:
 
 ```mermaid
 sequenceDiagram
-    participant Trainer
-    participant App as ScannerApp
+    participant Student
+    participant App as StudentApp
+    participant Scanner
     participant Server
-    Trainer->>App: Select active class session
-    loop For each student
-        Trainer->>App: Scan student's QR code
-        App->>Server: POST /api/attendance/scan {token, session_id}
-        alt Valid and not yet marked
-            Server->>Server: Validate token & session (time check)
-            Server->>Server: Record attendance (status=Present)
-            Server-->>App: 200 OK (name, timestamp)
-            App-->>Trainer: Display "Present: [Name]"
-        else Invalid or duplicate
-            Server-->>App: 400 Error (e.g. "Already checked in")
-            App-->>Trainer: Display error
-        end
+    Student->>App: Request session QR
+    App->>Server: POST /api/attendance/qr {session_id}
+    Server-->>App: QR token (short-lived)
+    Student->>Scanner: Present QR
+    Scanner->>Server: POST /api/attendance/scan {token, session_id}
+    alt Valid and not yet marked
+        Server->>Server: Validate token, device, and session
+        Server->>Server: Record attendance (status=Present)
+        Server-->>Scanner: 200 OK (name, timestamp)
+        Scanner-->>Student: Display "Present"
+    else Invalid or duplicate
+        Server-->>Scanner: 400 Error (e.g. "Already checked in")
+        Scanner-->>Student: Display error
     end
-    Trainer->>App: End session (optional)
-    App->>Server: Possibly notify session closed
 ```
 
-- **Security:** All API calls over HTTPS. QR tokens should be random (e.g. UUID or hash) to prevent guessability【36†L408-L412】. The server checks the token against the session and user permissions (Trainer may only mark attendance for their batch)【36†L408-L412】. Rate-limit scans to prevent brute-force. Log all changes.  
+- **Security:** All API calls over HTTPS. Session QR tokens should be random and short-lived (e.g. UUID) to prevent guessability【36†L408-L412】. The server checks the token against the session, device binding, and user permissions. Rate-limit scans to prevent brute-force. Log all changes.  
 
 - **Tech Stack Options:** 
   - **Frontend:** React/Next.js or Vue, with Tailwind/CSS for quick dev; bundle as PWA.  
@@ -299,7 +318,7 @@ sequenceDiagram
 - **Ease of Use:** Lean on proven libraries (many tutorials exist, e.g. QR scanning implementation【36†L398-L402】).  
 - **Offline Support:** Important if campus Wi-Fi is spotty. Ensure app does not lose scans (queue them locally).  
 - **Security & Privacy:** Encrypt sensitive data at rest. Use HTTPS. Sanitize all inputs.  
-- **Device Strategy:** DDA can use any camera-capable device (tablets, phones, or even laptop webcams). Provide at least one backup device per classroom.
+- **Device Strategy:** Students use phones for short-lived QR display; scanners use camera-capable devices (phones/tablets) in Phase 1. Provide at least one backup scanner device per classroom.
 
 ### Risks / Edge Cases
 
@@ -320,16 +339,16 @@ sequenceDiagram
 
 ## Appendix A: MVP Roadmap and Data Model
 
-- **MVP (Weeks 1–4):** Student/batch admin portal; mobile scanner web app; QR scanning & attendance logic; schedule validation; reports dashboard.  
+- **MVP (Weeks 1–4):** Student QR app with device binding; Phase 1 scanner web app; QR issuance & attendance logic; schedule validation; reports dashboard.  
 - **V2 (Weeks 5–8):** Offline sync; student self-portal; notifications; user roles/permissions.  
-- **V3 (Weeks 9+):** Photo/GPS verification; dynamic session QR; ERP/LMS integration; advanced analytics.  
+- **V3 (Weeks 9+):** Door IoT scanners; optional face scan confirmation; ERP/LMS integration; advanced analytics.  
 
 ```mermaid
 flowchart TD
     A[Start Day] --> B{Is a Class in Session?}
-    B -- Yes --> C{Has student registered?}
+    B -- Yes --> C{Is student device bound?}
     B -- No --> D[Show "No class now"]
-    C -- Yes --> E[Scan QR code]
+    C -- Yes --> E[Generate short-lived QR]
     C -- No --> D
     E --> F{QR valid?}
     F -- Yes --> G{Not already marked?}
@@ -346,49 +365,52 @@ flowchart TD
 
 ```mermaid
 sequenceDiagram
-    participant Trainer
-    participant App as ScannerApp
+    participant Student
+    participant App as StudentApp
+    participant Scanner
     participant Server
-    Trainer->>App: Login and select class (session)
-    Trainer->>App: Scan student QR
-    App->>Server: POST /scan {token, sessionId}
+    Student->>App: Request session QR
+    App->>Server: POST /attendance/qr
+    Server-->>App: QR token
+    Student->>Scanner: Present QR
+    Scanner->>Server: POST /scan {token, sessionId}
     alt Valid & timely
         Server->>Server: Record attendance
-        Server-->>App: 200 OK (student name)
-        App-->>Trainer: Display "Present: Name"
+        Server-->>Scanner: 200 OK (student name)
+        Scanner-->>Student: Display "Present"
     else Invalid or late
-        Server-->>App: 400 Error (e.g. "Not in class")
-        App-->>Trainer: Display error
+        Server-->>Scanner: 400 Error (e.g. "Not in class")
+        Scanner-->>Student: Display error
     end
 ```
 
 ## Appendix B: Operational SOPs and Anti-Abuse
 
-- **Trainer SOP:**  
-  1. **Before class:** Open the Scanner App and log in. Select today’s class (batch and session). Verify correct time.  
-  2. **During class start:** Call students one by one. Scan each student’s QR code clearly. Check the on-screen name match.  
-  3. **Errors:** If “Already checked in” appears, ignore duplicate. If “Invalid student” appears, verify batch/ID or skip (follow up later).  
-  4. **End of class:** Press “End Session” or log out. Optionally review any unscanned students in dashboard.  
+- **Scanner SOP (Phase 1):**  
+    1. **Before class:** Open the Scanner App and log in. Select today’s class (batch and session). Verify correct time.  
+    2. **During class start:** Scan each student’s short-lived session QR clearly. Check the on-screen name match.  
+    3. **Errors:** If “Already checked in” appears, ignore duplicate. If “Invalid student” appears, verify batch/ID or skip (follow up later).  
+    4. **End of class:** Press “End Session” or log out. Optionally review any unscanned students in dashboard.  
 
 - **Admin SOP:**  
-  1. **Setup:** Import student list and assign QR tokens (one per student). Create batches and class schedules in system.  
+    1. **Setup:** Import student list and enable device binding. Create batches and class schedules in system.  
   2. **Monitoring:** Check attendance reports daily for anomalies (all present vs all absent, etc.).  
   3. **Corrections:** Teachers can request edits for missed scans (e.g. add a missing student manually). Admin approves these.  
-  4. **Distribution:** Provide QR cards or e-QR to students. Ensure a replacement process for lost QRs.  
+    4. **Distribution:** Ensure students can log in and access short-lived session QR. Provide a device reset process for lost phones.  
 
 - **Anti-Abuse Strategies:**  
-  - **Unique QR Assignment:** Each student has one secret QR token. No two students share the same QR. Tokens should be alphanumeric/random, not guessable.  
-  - **Session Validity:** Do not allow check-in unless the class is active. After session ends, scanning should be disabled (Clappia-style time gates【12†L129-L138】).  
-  - **Device Binding:** Optionally restrict scanning app to registered trainer devices (e.g. by requiring login on specific phone/tablet).  
+    - **Short-Lived Session QR:** Session QR expires quickly and is not reusable.  
+    - **Session Validity:** Do not allow check-in unless the class is active. After session ends, scanning should be disabled (Clappia-style time gates【12†L129-L138】).  
+    - **Device Binding:** Bind each student account to one device to reduce account swapping.  
   - **Location Check:** If abuse is suspected, use GPS to ensure the scan came from campus (if using mobile).  
-  - **Photo Verification:** For high-value classes, random spot-checks with student photos can be enabled.  
+    - **Photo Verification:** For high-value classes, random spot-checks with student photos can be enabled (Phase 3).  
   - **Audit Logs:** Log every scan with timestamp, scanner ID, and result. Periodically review for patterns (e.g. one trainer scanning an unusual number of absentees as present).  
 
 ## Appendix C: Deployment Checklist
 
 - [ ] **Server Setup:** Configure hosting environment with HTTPS certificate.  
 - [ ] **Database:** Initialize schema and test data import.  
-- [ ] **Preload Data:** Import all students and assign QR tokens (print cards or QR sheets).  
+- [ ] **Preload Data:** Import all students and verify device binding for a test student.  
 - [ ] **Device Prep:** Test the scanner app on all target devices (cameras, browser compatibility).  
 - [ ] **Connectivity:** Verify network connectivity or implement offline mode.  
 - [ ] **Backup Plan:** Develop a fallback (manual attendance register) for first-day glitches.  

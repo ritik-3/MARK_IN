@@ -51,7 +51,7 @@
 
 **Success Metrics:** 
 - **Attendance accuracy:** ≥95% (vs. error-prone manual baseline【32†L487-L496】).  
-- **Time saved:** ≥50% reduction in attendance-taking time【32†L487-L496】【25†L1-L4】.  
+- **Time saved:** ≥50% reduction in attendance-taking time【32†L487-L496】【25†L1-L4】).  
 - **Adoption:** ≥90% of classes using the system within 3 months of launch.  
 - **Fraud reduction:** Zero known buddy-punching incidents (track anomalies).  
 - **Error rate:** <1% corrections needed per term (vs. 1–3% historically【19†L168-L172】).  
@@ -120,7 +120,6 @@
 - **Time Saved:** Time spent on attendance logs vs manual baseline (surveys).  
 - **Fraud Incidents:** Alerts for duplicate scans (should be zero).  
 
-**Competitor Insights:** Indian solutions like **Scanix** and **Smart Attendance** show similar flows (unique QR per student, mobile app scan, realtime reports)【6†L36-L44】【22†L88-L96】. Scanix’s plans (~₹1,800/month for 500 students【9†L94-L102】) include admin panel, student app, APIs. AgileSoft highlights “dynamic QR” and anti-fraud【4†L50-L53】, but static QR is simpler for MVP. Success stories (Joget case) emphasize 100% digital records, audit trails, and two-factor QR per session【1†L225-L228】. We target those benefits (fraud-proof, auditable data) while keeping UX simple.
+**Competitor Insights:** Indian solutions like **Scanix** and **Smart Attendance** show similar flows (unique QR per student, mobile app scan, realtime reports)【6†L36-L44】【22†L88†L96】. Scanix’s plans (~₹1,800/month for 500 students【9†L94-L102】) include admin panel, student app, APIs. AgileSoft highlights “dynamic QR” and anti-fraud【4†L50-L53】, but static QR is simpler for MVP. Success stories (Joget case) emphasize 100% digital records, audit trails, and two-factor QR per session【1†L225-L228】. We target those benefits (fraud-proof, auditable data) while keeping UX simple.
 
 **Citations:** Industry reports note manual attendance wastes faculty time (10 min/class, hundreds of hours/year)【19†L142-L144】, and QR systems can halve attendance time while improving accuracy to ~95%【32†L487-L496】. Buddy-punching (attendance fraud) is common and costly【27†L238-L242】, which unique QR-and-scan prevents. Existing products solve these via mobile apps and dashboards【6†L86-L94】【22†L93-L102】. Pricing benchmarks: roughly ₹300–2,100/month for 500–1000 students【9†L96-L104】 in India. All claims and figures above are from cited industry sources.  
-
