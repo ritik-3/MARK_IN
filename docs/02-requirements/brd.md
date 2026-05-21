@@ -61,7 +61,7 @@ Out-of-scope (initial):
 - Privacy concerns if data is mishandled.
 
 ## Success Metrics
-- Attendance accuracy >= 95%.
+- Attendance accuracy: MVP >= 95%; long-term >= 99%.
 - Attendance time per class reduced by at least 50%.
 - Adoption in >= 90% of classes within 3 months.
 - Error/correction rate < 1% per term.

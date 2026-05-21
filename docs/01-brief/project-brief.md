@@ -27,6 +27,6 @@ Out-of-scope (initial):
 - MVP target: 1 month.
 
 ## Success Metrics
-- Attendance accuracy >= 95%.
+- Attendance accuracy: MVP >= 95%; long-term >= 99%.
 - Error/correction rate < 1% per term.
 - Adoption >= 90% of classes within 3 months.

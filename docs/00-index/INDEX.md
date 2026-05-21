@@ -1,4 +1,4 @@
-﻿# Documentation Checklist
+# Documentation Checklist
 
 Use this checklist to track required docs for the QR attendance project. Mark items as you complete them.
 
@@ -21,6 +21,8 @@ Use this checklist to track required docs for the QR attendance project. Mark it
 - [x] [security-privacy.md](../07-security/security-privacy.md) - Token rules, access control, logging, and retention.
 - [x] [threat-model.md](../07-security/threat-model.md) - Risks, mitigations, and residual risk notes.
 - [x] [offline-sync.md](../03-flows/offline-sync.md) - Offline queueing, sync, and dedup rules.
+- [x] [qr-token-lifecycle.md](../03-flows/qr-token-lifecycle.md) - QR token format, lifetime, auto-refresh, scan validation order.
+- [x] [device-binding-protocol.md](../07-security/device-binding-protocol.md) - ECDSA P-256 key protocol, binding/verification flows, admin reset.
 - [x] [operational-sops.md](../08-operations/operational-sops.md) - Trainer/admin procedures and edge cases.
 - [x] [testing-plan.md](../09-testing/testing-plan.md) - Test scenarios, device matrix, and acceptance tests.
 - [x] [deployment-checklist.md](../08-operations/deployment-checklist.md) - Environments, secrets, migrations, and go-live steps.
@@ -38,5 +40,5 @@ Use this checklist to track required docs for the QR attendance project. Mark it
 ## Research & Archives
 
 - [x] [MARK_IN_Research.md](../11-research/MARK_IN_Research.md) - Deep-dive research document for MarkIn project.
-- [x] [NFR_SecurityPrivacy_Threat_Model.md](../07-security/NFR_SecurityPrivacy_Threat_Model.md) - Full NFR, security, privacy, and threat model compilation.
-- [x] [FRD_BRD.md](../99-archive/FRD_BRD.md) - Archived older version of FRD and BRD combined.
+- [x] [NFR_SecurityPrivacy_Threat_Model.md](../07-security/NFR_SecurityPrivacy_Threat_Model.md) - Research compilation (see header for current doc pointers).
+- [x] [FRD_BRD.md](../99-archive/FRD_BRD.md) - ⚠️ Archived early draft — see `02-requirements/` for current specs.

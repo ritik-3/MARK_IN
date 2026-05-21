@@ -1,3 +1,7 @@
+> **⚠️ ARCHIVED** — This is an early draft from the initial research phase. For current requirements, see [prd.md](../02-requirements/prd.md), [brd.md](../02-requirements/brd.md), and [frd.md](../02-requirements/frd.md). This file is preserved for historical reference only.
+
+---
+
 # Business Requirements Document (BRD)
 
 **Background:** A mid-size Indian training institute (single branch, ~500 students) currently uses manual, paper-based attendance. This is time-consuming (≈10 min/class【25†L1-L4】), error-prone (1–3% error rate【19†L168-L172】), and vulnerable to fraud ( “buddy punching” by absentee students【27†L238-L242】). Management wants a product-grade QR‐based system to automate check-in, improve accuracy, cut admin effort, and enable future SaaS rollouts.

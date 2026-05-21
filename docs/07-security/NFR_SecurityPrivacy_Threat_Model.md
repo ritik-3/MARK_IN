@@ -1,3 +1,18 @@
+# NFR, Security, Privacy & Threat Model (Research Compilation)
+
+> **⚠️ RESEARCH COMPILATION** — This document was generated during the initial research phase and consolidates early findings. For the **current, authoritative specifications**, refer to:
+> - Requirements: [prd.md](../02-requirements/prd.md), [brd.md](../02-requirements/brd.md), [frd.md](../02-requirements/frd.md)
+> - NFR: [non-functional-requirements.md](../02-requirements/non-functional-requirements.md)
+> - Security: [security-privacy.md](./security-privacy.md), [threat-model.md](./threat-model.md)
+> - Device Binding: [device-binding-protocol.md](./device-binding-protocol.md)
+> - QR Lifecycle: [qr-token-lifecycle.md](../03-flows/qr-token-lifecycle.md)
+>
+> Key design changes since this document was written:
+> - **QR type:** The active design uses **short-lived session QR tokens** (30s lifetime, per-student, per-session), not static "personal QR" codes. References to "static QR" or "personal QR" below reflect early thinking.
+> - **Accuracy target:** MVP target is **≥95%**; long-term target is ≥99%.
+
+---
+
 # Business Requirements (BRD)
 
 - **Background:** DDA (education/training institute) uses manual roll-call (paper or Excel) for ~500 students, causing delays, errors, and no transparency. Management wants a modern, QR‑code‑based attendance system to reduce manual effort, prevent fraud, and later commercialize it as SaaS. Current pain points: “roll-call” takes ~10–15min per class【21L89L98】, errors (~1–3% mistakes【24L167L175】), no real-time data or parent alerts, and easy proxy (“buddy punch”) opportunities.  
@@ -31,14 +46,14 @@
   - **Privacy:** Handling student personal data (identities, times, possibly location).  
 - **Success Metrics:**  
   - **Adoption Rate:** % of classes using QR system vs. manual.  
-  - **Time Saved:** Reduction in minutes per class (target: from ~10min to <1min【21L89L98】).  
+  - **Time Saved:** Reduction in minutes per class (target: from ~10 min to <1 min【21 L89 L98】).  
   - **Error Rate:** Attendance record error or adjustment rate (aim <<1%).  
-  - **Accuracy:** Match between recorded and actual attendance (target ~99% accuracy【24L167L175】).  
-  - **Admin Effort:** Reduction in time spent reconciling/filing attendance (target ~80% drop【24L139L147】).  
+  - **Accuracy:** Match between recorded and actual attendance (MVP target ≥95%; long-term target ≥99%【24 L167 L175】).  
+  - **Admin Effort:** Reduction in time spent reconciling/filing attendance (target ~80% drop【24 L139 L147】).  
 
 # Product Requirements (PRD)
 
-- **Problem Statement:** Manual attendance (sheet/book) is slow, errorprone, unscalable and opaque. A digital QR system should make check-in immediate and accurate, enforce schedule rules, deter fraud, and give all stakeholders real-time visibility.  
+- **Problem Statement:** Manual attendance (sheet/book) is slow, error prone, unscalable and opaque. A digital QR system should make check-in immediate and accurate, enforce schedule rules, deter fraud, and give all stakeholders real-time visibility.  
 - **Personas:**  
   - *Teacher/Trainer:* Wants quick attendance marking without disrupting class. Frustrated by long roll-calls and correcting errors. Needs simple UI (camera scan) and ability to fix mistakes.  
   - *Student:* Wants transparent record of attendance %. Concerned about getting marked present/absent fairly. May carry smartphone or ID card.  
