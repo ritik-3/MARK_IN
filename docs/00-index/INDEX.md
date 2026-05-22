@@ -19,6 +19,7 @@ Use this checklist to track required docs for the QR attendance project. Mark it
 - [x] [api-contract.md](../06-api/api-contract.md) - Endpoints, request/response schemas, and error codes.
 - [x] [architecture-overview.md](../04-architecture/architecture-overview.md) - Components, data flow, and deployment diagram.
 - [x] [tech-stack.md](../04-architecture/tech-stack.md) - Chosen technologies and rationale.
+- [x] [project-structure.md](../04-architecture/project-structure.md) - Monorepo layout, app boundaries, and shared packages.
 - [x] [security-privacy.md](../07-security/security-privacy.md) - Token rules, access control, logging, and retention.
 - [x] [threat-model.md](../07-security/threat-model.md) - Risks, mitigations, and residual risk notes.
 - [x] [offline-sync.md](../03-flows/offline-sync.md) - Offline queueing, sync, and dedup rules.

@@ -48,4 +48,5 @@
 | Security & privacy | [security-privacy.md](../07-security/security-privacy.md) |
 | Threat model | [threat-model.md](../07-security/threat-model.md) |
 | Tech stack | [tech-stack.md](./tech-stack.md) |
+| Project structure | [project-structure.md](./project-structure.md) |
 | User roles | [user-roles-permissions.md](../02-requirements/user-roles-permissions.md) |
