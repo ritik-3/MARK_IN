@@ -11,9 +11,9 @@ Replace manual roll-calls with fast, auditable QR scanning — session-aware, fr
 MARK_IN is a QR-based attendance system designed for a single-branch training institute (~500 students). Students display a short-lived QR code on their phone; a scanner device reads it to mark attendance. The system validates schedules, prevents proxy attendance via device binding, and provides real-time reporting.
 
 ### Phased Rollout
-- **Phase 1 (MVP):** Trainer's phone as scanner → student app shows session QR
-- **Phase 2:** Door IoT devices replace phone scanners
-- **Phase 3:** Face scan as second factor for high-assurance classes
+- **Phase 1 (MVP):** [Trainer's phone as scanner → student app shows session QR](docs/03-flows/attendance-flow-iot.md)
+- **Phase 2:** [Door IoT devices replace phone scanners](docs/03-flows/attendance-flow-iot.md#phase-2-door-iot-scanner)
+- **Phase 3:** [Face scan as second factor for high-assurance classes](docs/03-flows/attendance-flow-iot.md#phase-3-face-scan-confirmation)
 
 ---
 

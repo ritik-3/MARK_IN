@@ -153,6 +153,8 @@ For students without smartphones:
 4. Scanner scans it normally; server validates as usual but **skips device binding verification** for admin-issued tokens (flagged with `source = "admin_issued"` in `SessionQrToken`).
 5. These tokens are logged separately in audit logs for accountability.
 
+See [api-contract.md](../06-api/api-contract.md) for the admin override endpoint.
+
 ---
 
 ## Security Considerations

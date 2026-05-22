@@ -180,6 +180,7 @@ See [device-binding-protocol.md](../07-security/device-binding-protocol.md) for 
   - Response: updated session object
   - Auth: Admin or Super Admin.
   - Side effect: Creates AuditLog entry if status changes.
+  - Status transitions allowed: `scheduled` → `active`, `active` → `closed`, `*` → `cancelled`.
 
 ---
 
@@ -192,6 +193,13 @@ See [device-binding-protocol.md](../07-security/device-binding-protocol.md) for 
   - Validation: Session must be `active`. Student must have an active device binding.
   - Rate limit: 30/min (supports auto-refresh every ~25s)
   - See [qr-token-lifecycle.md](../03-flows/qr-token-lifecycle.md) for full details.
+
+- **POST /api/v1/attendance/qr/admin-override** — Admin issues a session QR for a student without a device.
+  - Request: `{"student_id": "", "session_id": "", "reason": ""}`
+  - Response: `{"qr_token": "", "expires_at": "", "lifetime_seconds": 30}`
+  - Auth: Admin or Super Admin.
+  - Side effect: Creates AuditLog entry with source `admin_override`.
+  - Rate limit: 5/min
 
 ---
 
@@ -355,6 +363,8 @@ All error responses follow this format:
 | 422 | `session_not_active` | "Session is not active" | Session status ≠ active |
 | 429 | `rate_limited` | "Too many requests" | Rate limit exceeded |
 
+See [error-codes.md](./error-codes.md) for the complete list.
+
 ---
 
 ## Rate Limit Summary
@@ -369,3 +379,5 @@ All error responses follow this format:
 | Report export | 5/min | Per user |
 | All other endpoints | 60/min | Per user |
 | Health check | 60/min | Per IP |
+
+See [rate-limiting.md](./rate-limiting.md) for policy details and headers.

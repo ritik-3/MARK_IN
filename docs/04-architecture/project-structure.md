@@ -2,6 +2,8 @@
 
 This structure keeps a single backend service with clear domain boundaries, while supporting multiple frontend apps and shared UI code.
 
+Note: This is a pre-development blueprint. The directories listed below do not exist yet and will be created during project initialization. See [deployment-checklist.md](../08-operations/deployment-checklist.md) for setup steps.
+
 ---
 
 ## Root Layout

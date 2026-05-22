@@ -8,6 +8,7 @@
 - **Trainer ↔ Batch:** One trainer per batch for MVP. A `BatchTrainer` junction table can be added later for substitutes.
 - **Sessions:** Auto-generated from `Schedule` rules by a background job (Celery beat). Admins can also create/cancel sessions manually.
 - **Soft-delete:** All entities use a `status` field (e.g., `active | inactive | archived`) instead of hard deletes. No rows are ever physically removed during normal operations.
+- **Timezone policy:** All timestamps are stored in UTC. Display in Asia/Kolkata (IST) unless explicitly stated. Offline devices use local time and are reconciled on sync.
 
 ## Entities
 

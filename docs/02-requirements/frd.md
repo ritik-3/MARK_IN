@@ -21,6 +21,12 @@
 - Admin edits create an audit record with user, time, and reason.
 - Reports export successfully in CSV format.
 
+## Grace Period Policy
+- Default grace period is 5 minutes.
+- Grace period is set per schedule rule and copied to each session at creation.
+- Admins can override the grace period for a specific session.
+- Trainers cannot change grace periods.
+
 ## Use Cases
 - Scanner device marks attendance for an active session.
 - Scanner device retries scans after error feedback.

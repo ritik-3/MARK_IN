@@ -56,6 +56,7 @@ Add a second factor at the door for higher assurance.
 ## Device Reset
 - Admin can reset a student device binding after identity verification.
 - Reset invalidates the old device key and forces re-binding on next login.
+- For browser edge cases (private browsing, cleared storage, multiple browsers), see [device-binding-protocol.md](../07-security/device-binding-protocol.md).
 
 ## Assumptions
 - Each student uses a primary device for attendance.

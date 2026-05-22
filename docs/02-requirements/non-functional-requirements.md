@@ -5,6 +5,12 @@
 - Dashboard pages load <= 2 seconds under normal load.
 - Report generation <= 2 seconds for standard date ranges.
 
+| Metric | Current | Target | Percentile |
+|--------|---------|--------|------------|
+| Scan latency | N/A (manual) | <= 1.5s | p95 |
+| Dashboard load | N/A | <= 2s | p50 |
+| Report generation | N/A | <= 2s | p50 |
+
 ## Availability
 - Cloud service uptime target >= 99.5%.
 - Offline mode ensures scans can be recorded even without connectivity.

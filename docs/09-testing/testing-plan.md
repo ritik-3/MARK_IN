@@ -20,11 +20,11 @@
 - Clock skew handling for offline scans.
 
 ## Device Matrix
-- Android Chrome (scanner).
-- iOS Safari (scanner).
-- Android Chrome (student QR).
-- iOS Safari (student QR).
-- Desktop Chrome (admin).
+- Android 10+ (Chrome 90+) — scanner.
+- iOS 14+ (Safari 14+) — scanner.
+- Android 10+ (Chrome 90+) — student QR.
+- iOS 14+ (Safari 14+) — student QR.
+- Desktop Chrome 90+ — admin.
 
 ## Acceptance Tests
 - Attendance recorded within 2 seconds.

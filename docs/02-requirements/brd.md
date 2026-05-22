@@ -66,3 +66,12 @@ Out-of-scope (initial):
 - Adoption in >= 90% of classes within 3 months.
 - Error/correction rate < 1% per term.
 - Zero confirmed proxy attendance incidents.
+
+## Success Metrics Traceability
+
+| Metric | Data Source | Primary Fields |
+|--------|-------------|----------------|
+| Attendance accuracy | Reports API | Attendance.status, Session.id |
+| Adoption rate | Reports API | Session.id, Attendance.id |
+| Error/correction rate | Audit logs API | AuditLog.action, AuditLog.created_at |
+| Time saved per class | Reports API | Session.start_time, Attendance.created_at |

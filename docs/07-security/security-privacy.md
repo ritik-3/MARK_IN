@@ -40,6 +40,14 @@
 4. Delete expired data from primary database.
 5. Log all deletion or anonymization actions in audit logs.
 
+## Data Anonymization Process
+1. Replace student_id with a SHA-256 hash.
+2. Remove name, phone, and email fields.
+3. Keep attendance status and session_id for analytics.
+4. Archive anonymized records to cold storage.
+5. Log the anonymization event in the audit log.
+
 ## Incident Response
 - Define response steps for suspected breaches or anomalies.
 - Monitor for abnormal patterns (duplicate scans, bulk edits).
+- See [incident-response.md](../08-operations/incident-response.md) for playbooks.

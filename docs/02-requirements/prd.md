@@ -63,7 +63,7 @@ Manual attendance is slow, inaccurate, and vulnerable to proxy scanning. Trainer
 ## Analytics KPIs
 - Attendance rate per session and batch.
 - On-time scan rate.
-- Error/correction count per week.
+- Error/correction count per week (see [user-roles-permissions.md](./user-roles-permissions.md)).
 - Adoption rate (classes using QR vs total).
 - Estimated time saved per class.
 - Duplicate scan attempts (proxy risk indicator).

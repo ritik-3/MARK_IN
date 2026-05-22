@@ -12,6 +12,7 @@
 - Students: list, create, import, and QR generation.
 - Batches: create and assign trainers.
 - Schedules: create session timing rules.
+- Live session tracking: real-time scan counts during an active session.
 - Attendance logs: filter, view, edit with audit trail.
 - Reports: export and KPI views.
 - Audit logs: view edits and overrides.

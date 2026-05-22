@@ -38,6 +38,9 @@ Use this checklist to track required docs for the QR attendance project. Mark it
 - [x] [ops-runbook.md](../08-operations/ops-runbook.md) - Alerts, restarts, and log locations for operations.
 - [ ] [support-playbook.md](../08-operations/support-playbook.md) - Support workflows and escalation paths.
 - [ ] [release-notes.md](../01-brief/release-notes.md) - Versioned changes for stakeholders.
+- [ ] [error-codes.md](../06-api/error-codes.md) - API error codes and user actions.
+- [ ] [rate-limiting.md](../06-api/rate-limiting.md) - Rate limit policy and headers.
+- [ ] [incident-response.md](../08-operations/incident-response.md) - Incident response playbooks.
 
 ## Research & Archives
 

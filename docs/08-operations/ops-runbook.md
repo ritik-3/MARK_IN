@@ -14,6 +14,27 @@
 4. Restart Celery workers and Celery beat.
 5. Verify /healthz and basic login.
 
+## Commands (Ubuntu + systemd + Apache)
+- Apache: `sudo systemctl restart apache2`
+- Redis: `sudo systemctl restart redis-server`
+- Celery worker: `sudo systemctl restart mark_in-celery`
+- Celery beat: `sudo systemctl restart mark_in-celery-beat`
+- Django app (if separate): `sudo systemctl restart mark_in-web`
+
+## Log Rotation
+- Use logrotate for `/var/log/apache2/*.log` and `/var/log/mark_in/*.log`.
+- Rotate daily, keep 14 days, compress after 1 day.
+
+## Backup Verification
+- Nightly `pg_dump` to offsite storage.
+- Weekly restore test to a staging database.
+- Record restore time and success in an ops log.
+
+## Database Connection Pool Troubleshooting
+- Check active connections: `SELECT count(*) FROM pg_stat_activity;`
+- Identify long-running queries: `SELECT pid, now() - query_start AS duration, query FROM pg_stat_activity WHERE state != 'idle' ORDER BY duration DESC;`
+- If pool is saturated, scale workers down temporarily and investigate slow queries.
+
 ## Log Paths (VM)
 - Apache access log: /var/log/apache2/access.log
 - Apache error log: /var/log/apache2/error.log
