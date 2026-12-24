@@ -34,7 +34,7 @@ MARK_IN/
 
   infra/
     docker/
-    apache/
+    nginx/
     env/
     scripts/
 
@@ -223,7 +223,7 @@ Shared code used across React apps.
     docker/
       Dockerfile.backend
       Dockerfile.frontend
-    apache/
+    nginx/
       vhost.conf
     env/
       prod.env
