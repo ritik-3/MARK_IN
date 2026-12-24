@@ -9,6 +9,7 @@
 ## Backend
 - API: Django with Django REST Framework.
 - Auth: JWT access tokens + refresh tokens (SimpleJWT).
+- Application server: Gunicorn serving Django WSGI.
 - Validation: DRF serializers.
 - CORS: django-cors-headers.
 - Config: django-environ.
@@ -29,11 +30,15 @@
 - QR generate: qrcode library for short-lived session tokens.
 
 ## Hosting and Infrastructure
-- Web server: Apache 2.4 with mod_wsgi (daemon mode).
-- App runtime: Django 5.x on Python 3.10 venv.
-- WSGI entrypoint: wsgi.py.
-- Frontend hosting: static hosting + CDN.
-- HTTPS via Let's Encrypt certificates.
+- Reverse proxy and static frontend server: Nginx.
+- Application runtime: Django 5.x on Python 3.10 virtual environment.
+- WSGI process manager: Gunicorn.
+- Nginx proxies dynamic API requests to Gunicorn over a protected local socket or loopback interface.
+- Nginx serves built frontend assets and Django static/media assets where appropriate.
+- PostgreSQL (local VM or managed service).
+- Redis 7 for cache and Celery broker.
+- Celery workers + Celery Beat for background jobs.
+- HTTPS via Let's Encrypt certificates, with TLS termination at Nginx.
 
 ## CI/CD
 - GitHub Actions for build, test, deploy.
@@ -44,11 +49,12 @@
 - Errors: Sentry for frontend and backend.
 - Metrics: uptime and response-time monitoring.
 - Metrics export: django-prometheus.
+- Nginx access/error logs and Gunicorn application logs should be collected and correlated using request IDs.
 
 ## Background Jobs and Caching
-- Jobs: celery.
+- Jobs: Celery.
 - Scheduler: django-celery-beat.
-- Broker/cache: redis.
+- Broker/cache: Redis.
 
 ## Testing
 - Unit tests: Vitest (frontend) and pytest-django (backend).
@@ -59,3 +65,4 @@
 - PWA enables fast rollout without app stores.
 - Django + DRF aligns with team experience and speeds delivery.
 - PostgreSQL + Django ORM provides a stable, well-known backend stack.
+- Nginx provides reverse proxy, TLS termination, static asset delivery, and request handling; Gunicorn runs the Django application processes behind it.
