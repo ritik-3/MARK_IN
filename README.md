@@ -59,7 +59,8 @@ Start with the [Index](docs/00-index/INDEX.md) for a checklist of all docs and t
 | QR Scanner | html5-qrcode |
 | Device Binding | WebCrypto API (ECDSA P-256) |
 | Auth | JWT (SimpleJWT) |
-| Web Server | Apache 2.4 + mod_wsgi |
+| Reverse Proxy / Web Server | Nginx |
+| Application Interface | Gunicorn (Django WSGI) |
 | CI/CD | GitHub Actions |
 
 See [tech-stack.md](docs/04-architecture/tech-stack.md) for full details and rationale.
